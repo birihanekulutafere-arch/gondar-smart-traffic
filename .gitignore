@@ -1,0 +1,77 @@
+﻿# Virtual environments
+venv/
+backend/venv/
+.venv/
+env/
+ENV/
+
+# YOLO model weights (large files)
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Build directories
+build/
+mobile_app/build/
+backend/build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+test_roads.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+*.iml
+
+# Android
+*.apk
+*.ap_
+*.aab
+local.properties
+*.jks
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Pytest
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Kiro
+.kiro/
+
+# Temporary Python scripts
+fix_*.py
