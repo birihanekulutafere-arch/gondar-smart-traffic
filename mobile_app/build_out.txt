@@ -1,0 +1,192 @@
+[ +238 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[  +26 ms] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[  +25 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[  +13 ms] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[  +24 ms] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[  +13 ms] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[  +27 ms] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[   +2 ms] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[   +3 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[   +4 ms] executing: [C:\src\flutter/] git -c log.showSignature=false log HEAD -n 1 --pretty=format:%ad --date=iso
+[ +192 ms] Exit code 0 from: git -c log.showSignature=false log HEAD -n 1 --pretty=format:%ad --date=iso
+[   +2 ms] 2026-11-18 17:01:07 -0800
+[  +45 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[   +5 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[   +2 ms] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[ +205 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[   +2 ms] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[  +70 ms] executing: [C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app/] C:\src\flutter\bin\cache\dart-sdk\bin\dart pub --suppress-analytics --directory . check-resolution-up-to-date
+[ +468 ms] Resolution is up-to-date
+[   +2 ms] Skipping pub get: resolution up-to-date.
+[ +360 ms] Found plugin shared_preferences at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[  +15 ms] Found plugin shared_preferences_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[  +14 ms] Found plugin path_provider_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[  +15 ms] Found plugin shared_preferences_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[  +10 ms] Found plugin shared_preferences_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +5 ms] Found plugin path_provider_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[   +6 ms] Found plugin shared_preferences_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.6.2\
+[  +22 ms] Found plugin shared_preferences_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +6 ms] Found plugin jni at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.2.1\
+[  +18 ms] Found plugin image_picker at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker-1.2.4\
+[   +4 ms] Found plugin image_picker_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_windows-0.2.2\
+[  +11 ms] Found plugin file_selector_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_windows-0.9.3+6\
+[   +8 ms] Found plugin image_picker_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_macos-0.2.2+1\
+[   +5 ms] Found plugin file_selector_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_macos-0.9.5+2\
+[   +4 ms] Found plugin image_picker_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_linux-0.2.2\
+[   +4 ms] Found plugin file_selector_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_linux-0.9.4+1\
+[   +6 ms] Found plugin image_picker_ios at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_ios-0.8.13+16\
+[   +4 ms] Found plugin image_picker_for_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_for_web-3.1.1\
+[   +3 ms] Found plugin image_picker_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_android-0.8.13+25\
+[   +3 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +9 ms] Found plugin path_provider at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +3 ms] Found plugin path_provider_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[   +3 ms] Found plugin path_provider_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +4 ms] Found plugin jni_flutter at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.1.0\
+[ +205 ms] Found plugin shared_preferences at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[   +3 ms] Found plugin shared_preferences_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +9 ms] Found plugin path_provider_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[   +8 ms] Found plugin shared_preferences_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[   +6 ms] Found plugin shared_preferences_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +3 ms] Found plugin path_provider_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[   +4 ms] Found plugin shared_preferences_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.6.2\
+[  +11 ms] Found plugin shared_preferences_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +3 ms] Found plugin jni at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.2.1\
+[  +16 ms] Found plugin image_picker at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker-1.2.4\
+[   +3 ms] Found plugin image_picker_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_windows-0.2.2\
+[   +9 ms] Found plugin file_selector_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_windows-0.9.3+6\
+[   +5 ms] Found plugin image_picker_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_macos-0.2.2+1\
+[   +3 ms] Found plugin file_selector_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_macos-0.9.5+2\
+[   +4 ms] Found plugin image_picker_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_linux-0.2.2\
+[   +3 ms] Found plugin file_selector_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_linux-0.9.4+1\
+[   +3 ms] Found plugin image_picker_ios at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_ios-0.8.13+16\
+[   +3 ms] Found plugin image_picker_for_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_for_web-3.1.1\
+[   +2 ms] Found plugin image_picker_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_android-0.8.13+25\
+[   +4 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +5 ms] Found plugin path_provider at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +3 ms] Found plugin path_provider_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[   +3 ms] Found plugin path_provider_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +4 ms] Found plugin jni_flutter at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.1.0\
+[  +50 ms] Skipping generating web_plugin_registrant.dart because it is up-to-date.
+[ +147 ms] Found plugin shared_preferences at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[   +3 ms] Found plugin shared_preferences_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +6 ms] Found plugin path_provider_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[  +12 ms] Found plugin shared_preferences_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[   +4 ms] Found plugin shared_preferences_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +3 ms] Found plugin path_provider_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[   +6 ms] Found plugin shared_preferences_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.6.2\
+[  +10 ms] Found plugin shared_preferences_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +4 ms] Found plugin jni at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.2.1\
+[  +12 ms] Found plugin image_picker at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker-1.2.4\
+[   +4 ms] Found plugin image_picker_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_windows-0.2.2\
+[   +8 ms] Found plugin file_selector_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_windows-0.9.3+6\
+[   +5 ms] Found plugin image_picker_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_macos-0.2.2+1\
+[   +4 ms] Found plugin file_selector_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_macos-0.9.5+2\
+[   +2 ms] Found plugin image_picker_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_linux-0.2.2\
+[   +3 ms] Found plugin file_selector_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_linux-0.9.4+1\
+[   +2 ms] Found plugin image_picker_ios at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_ios-0.8.13+16\
+[   +4 ms] Found plugin image_picker_for_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_for_web-3.1.1\
+[   +2 ms] Found plugin image_picker_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_android-0.8.13+25\
+[   +2 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +4 ms] Found plugin path_provider at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +3 ms] Found plugin path_provider_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[   +4 ms] Found plugin path_provider_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +2 ms] Found plugin jni_flutter at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.1.0\
+[  +35 ms] Generating C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android\app\src\main\java\io\flutter\plugins\GeneratedPluginRegistrant.java
+[   +4 ms] Skipping generating GeneratedPluginRegistrant.java because it is up-to-date.
+[  +11 ms] Skipping generating generated_plugin_registrant.h because it is up-to-date.
+[   +3 ms] Skipping generating generated_plugin_registrant.cc because it is up-to-date.
+[   +4 ms] Skipping generating generated_plugins.cmake because it is up-to-date.
+[ +305 ms] Found plugin shared_preferences at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences-2.5.6\
+[   +4 ms] Found plugin shared_preferences_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_windows-2.4.1\
+[   +6 ms] Found plugin path_provider_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_windows-2.3.0\
+[  +10 ms] Found plugin shared_preferences_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_web-2.4.3\
+[  +18 ms] Found plugin shared_preferences_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_linux-2.4.1\
+[   +3 ms] Found plugin path_provider_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_linux-2.2.2\
+[   +5 ms] Found plugin shared_preferences_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_foundation-2.6.2\
+[  +11 ms] Found plugin shared_preferences_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.5.5\
+[   +3 ms] Found plugin jni at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.2.1\
+[  +12 ms] Found plugin image_picker at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker-1.2.4\
+[   +3 ms] Found plugin image_picker_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_windows-0.2.2\
+[   +9 ms] Found plugin file_selector_windows at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_windows-0.9.3+6\
+[   +4 ms] Found plugin image_picker_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_macos-0.2.2+1\
+[   +3 ms] Found plugin file_selector_macos at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_macos-0.9.5+2\
+[   +3 ms] Found plugin image_picker_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_linux-0.2.2\
+[   +3 ms] Found plugin file_selector_linux at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\file_selector_linux-0.9.4+1\
+[   +2 ms] Found plugin image_picker_ios at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_ios-0.8.13+16\
+[   +2 ms] Found plugin image_picker_for_web at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_for_web-3.1.1\
+[   +3 ms] Found plugin image_picker_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\image_picker_android-0.8.13+25\
+[   +3 ms] Found plugin flutter_plugin_android_lifecycle at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_plugin_android_lifecycle-2.0.35\
+[   +4 ms] Found plugin path_provider at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider-2.1.6\
+[   +3 ms] Found plugin path_provider_foundation at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_foundation-2.6.0\
+[   +2 ms] Found plugin path_provider_android at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\path_provider_android-2.3.1\
+[   +3 ms] Found plugin jni_flutter at C:\Users\HP\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.1.0\
+[  +27 ms] generated_plugin_registrant.dart not found. Skipping.
+[   +7 ms] Compiling lib\main.dart for the Web...
+[  +11 ms] Initializing file store
+[   +5 ms] Done initializing file store
+[ +133 ms] Skipping target: web_entrypoint
+[   +6 ms] Skipping target: build_hooks
+[   +4 ms] Skipping target: gen_localizations
+[  +10 ms] web_static_assets: Starting due to {InvalidatedReasonKind.outputMissing: The following outputs were missing: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\flutter.js,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\flutter.js.map,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\canvaskit.js,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\canvaskit.js.symbols,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\canvaskit.wasm,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\chromium\canvaskit.js,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\chromium\canvaskit.js.symbols,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\chromium\canvaskit.wasm,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\skwasm.js,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\skwasm.js.symbols,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\skwasm.wasm,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\skwasm_heavy.js,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\skwasm_heavy.js.symbols,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\skwasm_heavy.wasm,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\webparagraph\canvaskit.js,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\webparagraph\canvaskit.js.symbols,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\webparagraph\canvaskit.wasm,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\wimp.js,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\wimp.js.symbols,C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\canvaskit\wimp.wasm}
+[+1900 ms] web_static_assets: Complete
+[  +22 ms] dart2js: Starting due to {}
+[  +31 ms] executing: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe compile js --platform-binaries=C:\src\flutter\bin\cache\flutter_web_sdk\kernel --invoker=flutter_tool -Ddart.vm.product=true -DAPI_BASE_URL=http://127.0.0.1:8001 -DFLUTTER_BUILD_NAME=1.0.0 -DFLUTTER_BUILD_NUMBER=1 -DFLUTTER_VERSION=3.50.1 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=ae9b586f34 -DFLUTTER_ENGINE_REVISION=4d35714800 -DFLUTTER_DART_VERSION=3.14.0 -DFLUTTER_WEB_USE_SKIA=true -DFLUTTER_WEB_USE_SKWASM=false -DFLUTTER_WEB_CANVASKIT_URL=https://www.gstatic.com/flutter-canvaskit/4d35714800b9266b6693a58e1225ecd7e9e45ed7/ --write-resources --native-null-assertions --no-source-maps -O4 --minify -o C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\app.dill --packages=C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\package_config.json --cfe-only C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\main.dart
+[   +3 ms] dart2wasm: Starting due to {}
+[   +4 ms] executing: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe compile wasm --packages=C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\package_config.json --extra-compiler-option=--platform=C:\src\flutter\bin\cache\flutter_web_sdk\kernel\dart2wasm_platform.dill -Ddart.vm.profile=false -Ddart.vm.product=true --extra-compiler-option=--delete-tostring-package-uri=dart:ui --extra-compiler-option=--delete-tostring-package-uri=package:flutter --extra-compiler-option=--import-shared-memory --extra-compiler-option=--shared-memory-max-pages=32768 -DAPI_BASE_URL=http://127.0.0.1:8001 -DFLUTTER_BUILD_NAME=1.0.0 -DFLUTTER_BUILD_NUMBER=1 -DFLUTTER_VERSION=3.50.1 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=ae9b586f34 -DFLUTTER_ENGINE_REVISION=4d35714800 -DFLUTTER_DART_VERSION=3.14.0 -DFLUTTER_WEB_USE_SKIA=false -DFLUTTER_WEB_USE_SKWASM=true -DFLUTTER_WEB_CANVASKIT_URL=https://www.gstatic.com/flutter-canvaskit/4d35714800b9266b6693a58e1225ecd7e9e45ed7/ --extra-compiler-option=--depfile=C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\dart2wasm.d --recorded-uses=C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\recorded_uses_wasm.json -O2 --strip-wasm --no-source-maps --minify --extra-compiler-option=--dry-run -o C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\main.dart.wasm C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\.dart_tool\flutter_build\65c9462a846f4a05e656844aaa51be85\main.dart
+[+65898 ms] lib/config/app_theme.dart:73:18:
+            Error: The argument type 'CardTheme' can't be assigned to the parameter type 'CardThemeData?'.
+             - 'CardTheme' is from 'package:flutter/src/material/card_theme.dart' ('/C:/src/flutter/packages/flutter/lib/src/material/card_theme.dart').
+             - 'CardThemeData' is from 'package:flutter/src/material/card_theme.dart' ('/C:/src/flutter/packages/flutter/lib/src/material/card_theme.dart').
+                  cardTheme: CardTheme(
+                             ^
+            lib/config/app_theme.dart:186:20:
+            Error: The argument type 'TabBarTheme' can't be assigned to the parameter type 'TabBarThemeData?'.
+             - 'TabBarTheme' is from 'package:flutter/src/material/tab_bar_theme.dart' ('/C:/src/flutter/packages/flutter/lib/src/material/tab_bar_theme.dart').
+             - 'TabBarThemeData' is from 'package:flutter/src/material/tab_bar_theme.dart' ('/C:/src/flutter/packages/flutter/lib/src/material/tab_bar_theme.dart').
+                  tabBarTheme: TabBarTheme(
+                               ^
+            Error: Compilation failed.

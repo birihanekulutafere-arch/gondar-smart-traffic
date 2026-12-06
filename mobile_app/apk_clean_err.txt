@@ -1,0 +1,649 @@
+Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/gradle/wrapper/gradle-wrapper.properties. 
+For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/settings.gradle), by a plugin with the id of com.android.application. 
+If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+
+Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/build.gradle) by the ext.kotlin_version property.
+
+ERROR: Resource and asset merger: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\jni\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-or\values-or.xml -> C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\jni\intermediates\merged_res\release\mergeReleaseResources\values-or\values-or.xml
+    java.nio.file.NoSuchFileException: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\jni\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-or\values-or.xml -> C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\jni\intermediates\merged_res\release\mergeReleaseResources\values-or\values-or.xml
+    	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)
+    	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+    	at java.base/sun.nio.fs.WindowsFileCopy.copy(WindowsFileCopy.java:209)
+    	at java.base/sun.nio.fs.WindowsFileSystemProvider.copy(WindowsFileSystemProvider.java:284)
+    	at java.base/java.nio.file.Files.copy(Files.java:1305)
+    	at com.android.utils.FileUtils.copyFile(FileUtils.java:170)
+    	at com.android.utils.FileUtils.copyFile(FileUtils.java:150)
+    	at com.android.utils.FileUtils.copyFile(FileUtils.java:135)
+    	at com.android.ide.common.resources.CopyToOutputDirectoryResourceCompilationService.submitCompile(CopyToOutputDirectoryResourceCompilationService.kt:27)
+    	at com.android.ide.common.resources.MergedResourceWriter.postWriteAction(MergedResourceWriter.java:628)
+    	at com.android.ide.common.resources.MergeWriter.end(MergeWriter.java:46)
+    	at com.android.ide.common.resources.MergedResourceWriter.end(MergedResourceWriter.java:214)
+    	at com.android.ide.common.resources.DataMerger.mergeData(DataMerger.java:299)
+    	at com.android.ide.common.resources.ResourceMerger.mergeData(ResourceMerger.java:391)
+    	at com.android.build.gradle.tasks.MergeResources$doFullTaskAction$1$1$2.invoke(MergeResources.kt:264)
+    	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+    	at com.android.build.gradle.tasks.MergeResources.doFullTaskAction(MergeResources.kt:263)
+    	at com.android.build.gradle.tasks.MergeResources.doTaskAction(MergeResources.kt:311)
+    	at com.android.build.gradle.internal.tasks.NewIncrementalTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:75)
+    	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+    	at com.android.build.gradle.internal.tasks.NewIncrementalTask.taskAction(NewIncrementalTask.kt:64)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+    	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+    	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+    	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
+    	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+    	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
+    	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+    	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:110)
+    	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+    	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:64)
+    	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:61)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+    	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:61)
+    	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:47)
+    	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+    	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+    	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+    	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+    	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+    	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:70)
+    	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:40)
+    	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+    	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:62)
+    	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:27)
+    	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+    	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+    	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+    	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+    	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:192)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+    	at org.gradle.internal.Either$Right.fold(Either.java:176)
+    	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+    	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+    	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+    	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+    	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+    	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+    	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+    	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+    	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+    	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+    	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+    	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+    	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+    	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:64)
+    	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:42)
+    	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:77)
+    	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:46)
+    	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:133)
+    	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:59)
+    	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+    	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+    	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+    	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+    	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+    	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+    	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+    	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+    	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+    	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+    	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+    	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+    	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+    	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+    	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+    	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+    	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+    	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+    	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+    	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+    	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+    	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+    	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+    	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+    	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+    	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+    	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+    	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+    	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+    	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+    	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+    	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+    	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+    	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+    	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+    	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+    	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+    	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+    	at java.base/java.lang.Thread.run(Thread.java:840)
+
+ERROR: R8: java.io.FileNotFoundException: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\merged-not-compiled-resources\release\drawable-v21\launch_background.xml (The system cannot find the path specified)
+ERROR: R8: java.io.FileNotFoundException: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\merged_java_res\release\minifyReleaseWithR8\base.jar (The system cannot find the path specified)
+
+FAILURE: Build completed with 6 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':flutter_plugin_android_lifecycle:lintVitalAnalyzeRelease'.
+> Cannot access output property 'partialResultsDirectory' of task ':flutter_plugin_android_lifecycle:lintVitalAnalyzeRelease'. Accessing unreadable inputs or outputs is not supported. Declare the task as untracked by using Task.doNotTrackState(). For more information, please refer to https://docs.gradle.org/9.3.1/userguide/incremental_build.html#sec:disable-state-tracking in the Gradle documentation.
+   > Failed to create MD5 hash for file: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\flutter_plugin_android_lifecycle\intermediates\lint_vital_partial_results\release\lintVitalAnalyzeRelease\out\lint-resources.xml (The system cannot find the path specified)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':image_picker_android:verifyReleaseResources'.
+> Cannot access output property 'compiledDirectory' of task ':image_picker_android:verifyReleaseResources'. Accessing unreadable inputs or outputs is not supported. Declare the task as untracked by using Task.doNotTrackState(). For more information, please refer to https://docs.gradle.org/9.3.1/userguide/incremental_build.html#sec:disable-state-tracking in the Gradle documentation.
+   > Failed to create MD5 hash for file: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\image_picker_android\intermediates\verified_library_resources\release\verifyReleaseResources\compiled\values-sw_values-sw.arsc.flat (The system cannot find the path specified)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':jni:mergeReleaseResources'.
+> Cannot access output property 'incrementalFolder' of task ':jni:mergeReleaseResources'. Accessing unreadable inputs or outputs is not supported. Declare the task as untracked by using Task.doNotTrackState(). For more information, please refer to https://docs.gradle.org/9.3.1/userguide/incremental_build.html#sec:disable-state-tracking in the Gradle documentation.
+   > Failed to create MD5 hash for file: C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\jni\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt\values-pt.xml (The process cannot access the file because it is being used by another process)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+4: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':shared_preferences_android:lintVitalAnalyzeRelease'.
+> A failure occurred while executing com.android.build.gradle.internal.lint.AndroidLintWorkAction
+   > Unexpected failure during lint analysis (this is a bug in lint or one of the libraries it depends on)
+
+     Message: Unexpected failure during lint analysis (this is a bug in lint or one of the libraries it depends on)
+
+     Message: Unexpected failure during lint analysis of SharedPreferencesPlugin.kt (this is a bug in lint or one of the libraries it depends on)
+
+     Message: java.io.FileNotFoundException: C:\\\\\\\\Users\\\\\\\\HP\\\\\\\\Desktop\\\\\\\\Gondar_Smart_Traffic\\\\\\\\mobile_app\\\\\\\\build\\\\\\\\shared_preferences_android\\\\\\\\tmp\\\\\\\\kotlin-classes\\\\\\\\release\\\\\\\\io\\\\\\\\flutter\\\\\\\\plugins\\\\\\\\sharedpreferences\\\\\\\\SharedPreferencesAsyncApi.class (The system cannot find the path specified)
+     Stack: \\\`RuntimeException:CoreStubTreeLoader.build(CoreStubTreeLoader.java:40)?CoreStubTreeLoader.readOrBuild(CoreStubTreeLoader.java:25)?ClsFileImpl.getStubTree(ClsFileImpl.java:447)?ClsFileImpl.getStub(ClsFileImpl.java:416)?ClsFileImpl.getClasses(ClsFileImpl.java:135)?KotlinCliJavaFileManagerImpl$Companion.findClassInPsiFile(KotlinCliJavaFileManagerImpl.kt:325)?KotlinCliJavaFileManagerImpl$Companion.access$findClassInPsiFile(KotlinCliJavaFileManagerImpl.kt:321)?KotlinCliJavaFileManagerImpl.findPsiClassInVirtualFile(KotlinCliJavaFileManagerImpl.kt:291)?KotlinCliJavaFileManagerImpl.findPsiClass$lambda$0(KotlinCliJavaFileManagerImpl.kt:91)?PerformanceManagerKt.tryMeasureSideTime(PerformanceManager.kt:436)?KotlinCliJavaFileManagerImpl.findPsiClass(KotlinCliJavaFileManagerImpl.kt:90)?KotlinCliJavaFileManagerImpl.findClass(KotlinCliJavaFileManagerImpl.kt:183)?PsiElementFinderImpl.findClass(PsiElementFinderImpl.java:42)?JavaPsiFacadeImpl.doFindClass(JavaPsiFacadeImpl.java:110)?JavaPsiFacadeImpl.findClass(JavaPsiFacadeImpl.java:88)?ClsJavaCodeReferenceElementImpl.resolveElement(ClsJavaCodeReferenceElementImpl.java:235)?ClsJavaCodeReferenceElementImpl.advancedResolveImpl(ClsJavaCodeReferenceElementImpl.java:134)?ClsJavaCodeReferenceElementImpl.access$000(ClsJavaCodeReferenceElementImpl.java:26)?ClsJavaCodeReferenceElementImpl$Resolver.resolve(ClsJavaCodeReferenceElementImpl.java:127)?ClsJavaCodeReferenceElementImpl$Resolver.resolve(ClsJavaCodeReferenceElementImpl.java:122)?ResolveCache.lambda$resolveWithCaching$2(ResolveCache.java:182)?Computable.get(Computable.java:16)?ResolveCache.lambda$loggingResolver$4(ResolveCache.java:242)?RecursionManager$1.computePreventingRecursion(RecursionManager.java:113)?RecursionGuard.doPreventingRecursion(RecursionGuard.java:28)?RecursionManager.doPreventingRecursion(RecursionManager.java:68)?ResolveCache.resolve(ResolveCache.java:220)?ResolveCache.resolveWithCaching(ResolveCache.java:182)?ClsJavaCodeReferenceElementImpl.multiResolve(ClsJavaCodeReferenceElementImpl.java:196)?ClsJavaCodeReferenceElementImpl.advancedResolve(ClsJavaCodeReferenceElementImpl.java:184)?PsiClassReferenceType.resolveGenerics(PsiClassReferenceType.java:230)?PsiClassReferenceType.resolve(PsiClassReferenceType.java:169)?InheritanceUtil.getSuperClassesOfList(InheritanceUtil.java:109)?InheritanceUtil.getSuperClasses(InheritanceUtil.java:93)?InheritanceUtil.getSuperClasses(InheritanceUtil.java:98)?UElementVisitor$SuperclassUastVisitor.getRelevantDetectors(UElementVisitor.kt:345)?UElementVisitor$SuperclassUastVisitor.visitClass(UElementVisitor.kt:337)?AbstractKotlinUClass.accept(AbstractKotlinUClass.kt:220)?ImplementationUtilsKt.acceptList(implementationUtils.kt:15)?UFile.accept(UFile.kt:89)?UastLintUtilsKt.acceptSourceFile(UastLintUtils.kt:956)?UElementVisitor$visitFile$2.run(UElementVisitor.kt:191)?LintClient.runReadAction(LintClient.kt:1645)?LintCliClient.runReadAction(LintCliClient.kt:230)?LintDriver$LintClientWrapper.runReadAction(LintDriver.kt:2690)?UElementVisitor.visitFile(UElementVisitor.kt:189)?LintDriver$visitUastDetectors$1.run(LintDriver.kt:2028)?LintClient.runReadAction(LintClient.kt:1645)?LintCliClient.runReadAction(LintCliClient.kt:230)?LintDriver$LintClientWrapper.runReadAction(LintDriver.kt:2690)?LintDriver.visitUastDetectors(LintDriver.kt:2026)?LintDriver.visitUast(LintDriver.kt:1973)?LintDriver.runFileDetectors(LintDriver.kt:1234)?LintDriver.checkProject(LintDriver.kt:1041)?LintDriver.checkProjectRoot(LintDriver.kt:607)?LintDriver.access$checkProjectRoot(LintDriver.kt:179)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:434)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:431)?LintDriver.doAnalyze(LintDriver.kt:490)?LintDriver.analyzeOnly(LintDriver.kt:431)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:263)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:260)?LintCliClient.run(LintCliClient.kt:309)?LintCliClient.analyzeOnly(LintCliClient.kt:260)?Main.run(Main.java:1777)?Main.run(Main.java:283)?NativeMethodAccessorImpl.invoke0(NativeMethodAccessorImpl.java:-2)?NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)?DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)?Method.invoke(Method.java:569)?AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)?AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)?AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)?DefaultWorkerServer.execute(DefaultWorkerServer.java:68)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)?ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)?NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)?AbstractWorker$1.call(AbstractWorker.java:44)?AbstractWorker$1.call(AbstractWorker.java:41)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)?AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)?NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)?DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)?FutureTask.run(FutureTask.java:264)?DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)?DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)?DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)?Factories$1.create(Factories.java:30)?DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)?ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)?DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)?DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)\\\`
+
+     You can run with --stacktrace or set environment variable \\\`LINT_PRINT_STACKTRACE=true\\\` to dump a full stacktrace to stdout.
+     Stack: \`RuntimeException:LintDriver$Companion.handleDetectorError(LintDriver.kt:3597)?LintDriver$Companion.handleDetectorError$default(LintDriver.kt:3462)?LintDriver$Companion.handleDetectorError(LintDriver.kt:3458)?UElementVisitor.visitFile(UElementVisitor.kt:233)?LintDriver$visitUastDetectors$1.run(LintDriver.kt:2028)?LintClient.runReadAction(LintClient.kt:1645)?LintCliClient.runReadAction(LintCliClient.kt:230)?LintDriver$LintClientWrapper.runReadAction(LintDriver.kt:2690)?LintDriver.visitUastDetectors(LintDriver.kt:2026)?LintDriver.visitUast(LintDriver.kt:1973)?LintDriver.runFileDetectors(LintDriver.kt:1234)?LintDriver.checkProject(LintDriver.kt:1041)?LintDriver.checkProjectRoot(LintDriver.kt:607)?LintDriver.access$checkProjectRoot(LintDriver.kt:179)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:434)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:431)?LintDriver.doAnalyze(LintDriver.kt:490)?LintDriver.analyzeOnly(LintDriver.kt:431)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:263)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:260)?LintCliClient.run(LintCliClient.kt:309)?LintCliClient.analyzeOnly(LintCliClient.kt:260)?Main.run(Main.java:1777)?Main.run(Main.java:283)?NativeMethodAccessorImpl.invoke0(NativeMethodAccessorImpl.java:-2)?NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)?DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)?Method.invoke(Method.java:569)?AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)?AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)?AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)?DefaultWorkerServer.execute(DefaultWorkerServer.java:68)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)?ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)?NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)?AbstractWorker$1.call(AbstractWorker.java:44)?AbstractWorker$1.call(AbstractWorker.java:41)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)?AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)?NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)?DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)?FutureTask.run(FutureTask.java:264)?DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)?DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)?DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)?Factories$1.create(Factories.java:30)?DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)?ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)?DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)?DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)?DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)?DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)?Executors$RunnableAdapter.call(Executors.java:539)?FutureTask.run(FutureTask.java:264)?ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)?AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)?ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)?ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)?Thread.run(Thread.java:840)\`
+
+     You can run with --stacktrace or set environment variable \`LINT_PRINT_STACKTRACE=true\` to dump a full stacktrace to stdout.
+     Stack: `RuntimeException:LintDriver$Companion.handleDetectorError(LintDriver.kt:3597)?LintDriver$Companion.handleDetectorError$default(LintDriver.kt:3462)?LintDriver$Companion.handleDetectorError(LintDriver.kt:3458)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:436)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:431)?LintDriver.doAnalyze(LintDriver.kt:490)?LintDriver.analyzeOnly(LintDriver.kt:431)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:263)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:260)?LintCliClient.run(LintCliClient.kt:309)?LintCliClient.analyzeOnly(LintCliClient.kt:260)?Main.run(Main.java:1777)?Main.run(Main.java:283)?NativeMethodAccessorImpl.invoke0(NativeMethodAccessorImpl.java:-2)?NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)?DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)?Method.invoke(Method.java:569)?AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)?AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)?AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)?DefaultWorkerServer.execute(DefaultWorkerServer.java:68)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)?ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)?NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)?AbstractWorker$1.call(AbstractWorker.java:44)?AbstractWorker$1.call(AbstractWorker.java:41)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)?AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)?NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)?DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)?FutureTask.run(FutureTask.java:264)?DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)?DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)?DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)?Factories$1.create(Factories.java:30)?DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)?ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)?DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)?DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)?DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)?DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)?Executors$RunnableAdapter.call(Executors.java:539)?FutureTask.run(FutureTask.java:264)?ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)?AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)?ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)?ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)?Thread.run(Thread.java:840)`
+
+     You can run with --stacktrace or set environment variable `LINT_PRINT_STACKTRACE=true` to dump a full stacktrace to stdout.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+5: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':image_picker_android:lintVitalAnalyzeRelease'.
+> A failure occurred while executing com.android.build.gradle.internal.lint.AndroidLintWorkAction
+   > Unexpected failure during lint analysis (this is a bug in lint or one of the libraries it depends on)
+
+     Message: Unexpected failure during lint analysis (this is a bug in lint or one of the libraries it depends on)
+
+     Message: Unexpected failure during lint analysis of Messages.kt (this is a bug in lint or one of the libraries it depends on)
+
+     Message: C:\\\\\\\\Users\\\\\\\\HP\\\\\\\\Desktop\\\\\\\\Gondar_Smart_Traffic\\\\\\\\mobile_app\\\\\\\\build\\\\\\\\image_picker_android\\\\\\\\tmp\\\\\\\\kotlin-classes\\\\\\\\release\\\\\\\\META-INF\\\\\\\\io.flutter.plugins.imagepicker_image_picker_android_release.kotlin_module (The system cannot find the path specified)
+     Stack: \\\`FileNotFoundException:FileInputStream.open0(FileInputStream.java:-2)?FileInputStream.open(FileInputStream.java:216)?FileInputStream.<init>(FileInputStream.java:157)?FileUtil.loadFileBytes(FileUtil.java:190)?KotlinLocalVirtualFile.contentsToByteArray(KotlinLocalVirtualFile.kt:108)?JvmPackagePartProvider.addRoots$lambda$0(JvmPackagePartProvider.kt:53)?JvmPackagePartProviderKt.tryLoadModuleMapping(JvmPackagePartProvider.kt:71)?JvmPackagePartProvider.addRoots(JvmPackagePartProvider.kt:52)?StandaloneProjectFactory.createPackagePartsProvider$lambda$0(StandaloneProjectFactory.kt:591)?KotlinStaticPackagePartProviderFactory.createPackagePartProvider(KotlinStaticPackagePartProviderFactory.kt:20)?KotlinPackagePartProviderFactoryKt.createPackagePartProvider(KotlinPackagePartProviderFactory.kt:29)?KotlinStaticPsiDeclarationProviderFactory$provider$2.invoke(KotlinStaticPsiDeclarationFromBinaryModuleProvider.kt:293)?KotlinStaticPsiDeclarationProviderFactory$provider$2.invoke(KotlinStaticPsiDeclarationFromBinaryModuleProvider.kt:288)?SafePublicationLazyImpl.getValue(LazyJVM.kt:125)?KotlinStaticPsiDeclarationProviderFactory.getProvider(KotlinStaticPsiDeclarationFromBinaryModuleProvider.kt:288)?KotlinStaticPsiDeclarationProviderFactory.createPsiDeclarationProvider(KotlinStaticPsiDeclarationFromBinaryModuleProvider.kt:300)?KotlinPsiDeclarationProviderKt.createPsiDeclarationProvider(KotlinPsiDeclarationProvider.kt:47)?DecompiledPsiDeclarationProvider.providePsiForFunction(DecompiledPsiDeclarationProvider.kt:56)?DecompiledPsiDeclarationProvider.provide(DecompiledPsiDeclarationProvider.kt:36)?FirKotlinInternalUastUtilsKt.psiForUast(firKotlinInternalUastUtils.kt:506)?FirKotlinInternalUastUtilsKt.toPsiMethod(firKotlinInternalUastUtils.kt:159)?FirKotlinUastResolveProviderService.resolveCall(FirKotlinUastResolveProviderService.kt:292)?KotlinUBinaryExpression.resolveOperator(KotlinUBinaryExpression.kt:55)?Lint.resolveOverloadedOperator(LintUtils.kt:611)?UImplicitCallExpressionKt.asCall(UImplicitCallExpression.kt:172)?UElementVisitor$DelegatingUastVisitor.visitBinaryExpression(UElementVisitor.kt:834)?UBinaryExpression.accept(UBinaryExpression.kt:40)?ImplementationUtilsKt.acceptList(implementationUtils.kt:15)?UCallExpression.accept(UCallExpression.kt:98)?ImplementationUtilsKt.acceptList(implementationUtils.kt:15)?UBlockExpression.accept(UBlockExpression.kt:21)?UIfExpression.accept(UIfExpression.kt:60)?UReturnExpression.accept(UReturnExpression.kt:22)?ImplementationUtilsKt.acceptList(implementationUtils.kt:15)?UBlockExpression.accept(UBlockExpression.kt:21)?UMethod.accept(UMethod.kt:45)?ImplementationUtilsKt.acceptList(implementationUtils.kt:15)?AbstractKotlinUClass.accept(AbstractKotlinUClass.kt:223)?ImplementationUtilsKt.acceptList(implementationUtils.kt:15)?UFile.accept(UFile.kt:89)?UastLintUtilsKt.acceptSourceFile(UastLintUtils.kt:956)?UElementVisitor$visitFile$3.run(UElementVisitor.kt:205)?LintClient.runReadAction(LintClient.kt:1645)?LintCliClient.runReadAction(LintCliClient.kt:230)?LintDriver$LintClientWrapper.runReadAction(LintDriver.kt:2690)?UElementVisitor.visitFile(UElementVisitor.kt:202)?LintDriver$visitUastDetectors$1.run(LintDriver.kt:2028)?LintClient.runReadAction(LintClient.kt:1645)?LintCliClient.runReadAction(LintCliClient.kt:230)?LintDriver$LintClientWrapper.runReadAction(LintDriver.kt:2690)?LintDriver.visitUastDetectors(LintDriver.kt:2026)?LintDriver.visitUast(LintDriver.kt:1973)?LintDriver.runFileDetectors(LintDriver.kt:1234)?LintDriver.checkProject(LintDriver.kt:1041)?LintDriver.checkProjectRoot(LintDriver.kt:607)?LintDriver.access$checkProjectRoot(LintDriver.kt:179)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:434)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:431)?LintDriver.doAnalyze(LintDriver.kt:490)?LintDriver.analyzeOnly(LintDriver.kt:431)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:263)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:260)?LintCliClient.run(LintCliClient.kt:309)?LintCliClient.analyzeOnly(LintCliClient.kt:260)?Main.run(Main.java:1777)?Main.run(Main.java:283)?NativeMethodAccessorImpl.invoke0(NativeMethodAccessorImpl.java:-2)?NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)?DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)?Method.invoke(Method.java:569)?AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)?AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)?AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)?DefaultWorkerServer.execute(DefaultWorkerServer.java:68)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)?ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)?NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)?AbstractWorker$1.call(AbstractWorker.java:44)?AbstractWorker$1.call(AbstractWorker.java:41)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)?AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)?NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)?DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)?FutureTask.run(FutureTask.java:264)?DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)?DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)?DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)?Factories$1.create(Factories.java:30)?DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)?ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)?DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)?DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)\\\`
+
+     You can run with --stacktrace or set environment variable \\\`LINT_PRINT_STACKTRACE=true\\\` to dump a full stacktrace to stdout.
+     Stack: \`RuntimeException:LintDriver$Companion.handleDetectorError(LintDriver.kt:3597)?LintDriver$Companion.handleDetectorError$default(LintDriver.kt:3462)?LintDriver$Companion.handleDetectorError(LintDriver.kt:3458)?UElementVisitor.visitFile(UElementVisitor.kt:233)?LintDriver$visitUastDetectors$1.run(LintDriver.kt:2028)?LintClient.runReadAction(LintClient.kt:1645)?LintCliClient.runReadAction(LintCliClient.kt:230)?LintDriver$LintClientWrapper.runReadAction(LintDriver.kt:2690)?LintDriver.visitUastDetectors(LintDriver.kt:2026)?LintDriver.visitUast(LintDriver.kt:1973)?LintDriver.runFileDetectors(LintDriver.kt:1234)?LintDriver.checkProject(LintDriver.kt:1041)?LintDriver.checkProjectRoot(LintDriver.kt:607)?LintDriver.access$checkProjectRoot(LintDriver.kt:179)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:434)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:431)?LintDriver.doAnalyze(LintDriver.kt:490)?LintDriver.analyzeOnly(LintDriver.kt:431)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:263)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:260)?LintCliClient.run(LintCliClient.kt:309)?LintCliClient.analyzeOnly(LintCliClient.kt:260)?Main.run(Main.java:1777)?Main.run(Main.java:283)?NativeMethodAccessorImpl.invoke0(NativeMethodAccessorImpl.java:-2)?NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)?DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)?Method.invoke(Method.java:569)?AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)?AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)?AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)?DefaultWorkerServer.execute(DefaultWorkerServer.java:68)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)?ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)?NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)?AbstractWorker$1.call(AbstractWorker.java:44)?AbstractWorker$1.call(AbstractWorker.java:41)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)?AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)?NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)?DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)?FutureTask.run(FutureTask.java:264)?DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)?DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)?DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)?Factories$1.create(Factories.java:30)?DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)?ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)?DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)?DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)?DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)?DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)?Executors$RunnableAdapter.call(Executors.java:539)?FutureTask.run(FutureTask.java:264)?ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)?AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)?ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)?ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)?Thread.run(Thread.java:840)\`
+
+     You can run with --stacktrace or set environment variable \`LINT_PRINT_STACKTRACE=true\` to dump a full stacktrace to stdout.
+     Stack: `RuntimeException:LintDriver$Companion.handleDetectorError(LintDriver.kt:3597)?LintDriver$Companion.handleDetectorError$default(LintDriver.kt:3462)?LintDriver$Companion.handleDetectorError(LintDriver.kt:3458)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:436)?LintDriver$analyzeOnly$1.invoke(LintDriver.kt:431)?LintDriver.doAnalyze(LintDriver.kt:490)?LintDriver.analyzeOnly(LintDriver.kt:431)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:263)?LintCliClient$analyzeOnly$1.invoke(LintCliClient.kt:260)?LintCliClient.run(LintCliClient.kt:309)?LintCliClient.analyzeOnly(LintCliClient.kt:260)?Main.run(Main.java:1777)?Main.run(Main.java:283)?NativeMethodAccessorImpl.invoke0(NativeMethodAccessorImpl.java:-2)?NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)?DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)?Method.invoke(Method.java:569)?AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)?AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)?AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)?DefaultWorkerServer.execute(DefaultWorkerServer.java:68)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)?NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)?ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)?NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)?AbstractWorker$1.call(AbstractWorker.java:44)?AbstractWorker$1.call(AbstractWorker.java:41)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)?DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)?DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)?DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)?DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)?AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)?NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)?DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)?FutureTask.run(FutureTask.java:264)?DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)?DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)?DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)?Factories$1.create(Factories.java:30)?DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)?ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)?DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)?DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)?DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)?DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)?DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)?Executors$RunnableAdapter.call(Executors.java:539)?FutureTask.run(FutureTask.java:264)?ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)?AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)?ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)?ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)?Thread.run(Thread.java:840)`
+
+     You can run with --stacktrace or set environment variable `LINT_PRINT_STACKTRACE=true` to dump a full stacktrace to stdout.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+6: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:minifyReleaseWithR8'.
+> A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+   > Compilation failed to complete
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 2m 20s
+[!] Gradle threw an error while downloading artifacts from the network.
+Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/gradle/wrapper/gradle-wrapper.properties. 
+For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/settings.gradle), by a plugin with the id of com.android.application. 
+If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+
+Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\android/build.gradle) by the ext.kotlin_version property.
+
+e: Daemon compilation failed
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.compileWithDaemon(BaseCompilationOperationImpl.kt:222)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:91)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:55)
+	at org.jetbrains.kotlin.buildtools.internal.CancellableBuildOperationImpl.executeImpl(CancellableBuildOperationImpl.kt:58)
+	at org.jetbrains.kotlin.buildtools.internal.BuildOperationImpl.execute(BuildOperationImpl.kt:33)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation$lambda$1(KotlinToolchainsImpl.kt:74)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation(KotlinToolchainsImpl.kt:78)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.performCompilation(BuildToolsApiCompilationWork.kt:184)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.compileInDaemon(BuildToolsApiCompilationWork.kt:261)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:309)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.lang.AssertionError: Storage corrupted C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\image_picker_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab_i
+	at org.jetbrains.kotlin.com.intellij.openapi.diagnostic.DefaultLogger.error(DefaultLogger.java:90)
+	at org.jetbrains.kotlin.com.intellij.openapi.diagnostic.Logger.error(Logger.java:439)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumeratorBase.catchCorruption(PersistentEnumeratorBase.java:691)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumeratorBase.doEnumerate(PersistentEnumeratorBase.java:267)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumeratorBase.enumerate(PersistentEnumeratorBase.java:280)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.enumerate(PersistentMapImpl.java:493)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.doPut(PersistentMapImpl.java:466)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.put(PersistentMapImpl.java:425)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.put(PersistentHashMap.java:105)
+	at org.jetbrains.kotlin.incremental.storage.LazyStorage.set(LazyStorage.kt:80)
+	at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.applyChanges(InMemoryStorage.kt:108)
+	at org.jetbrains.kotlin.incremental.storage.AppendableInMemoryStorage.applyChanges(InMemoryStorage.kt:179)
+	at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.close(InMemoryStorage.kt:136)
+	at org.jetbrains.kotlin.incremental.storage.AppendableSetBasicMap.close(BasicMap.kt:157)
+	at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+	at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+	at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.forEachMapSafe(BasicMapsOwner.kt:87)
+	at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.close(BasicMapsOwner.kt:53)
+	at org.jetbrains.kotlin.com.google.common.io.Closer.close(Closer.java:205)
+	at org.jetbrains.kotlin.incremental.IncrementalCachesManager.close(IncrementalCachesManager.kt:58)
+	at kotlin.io.CloseableKt.closeFinally(Closeable.kt:47)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:319)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:139)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:782)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:108)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:2046)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
+	... 3 more
+Caused by: org.jetbrains.kotlin.com.intellij.util.io.CorruptedException: Storage corrupted C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\image_picker_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab_i
+	at org.jetbrains.kotlin.com.intellij.util.io.IntToIntBtree$BtreeIndexNodeView.locate(IntToIntBtree.java:912)
+	at org.jetbrains.kotlin.com.intellij.util.io.IntToIntBtree$BtreeIndexNodeView.access$100(IntToIntBtree.java:309)
+	at org.jetbrains.kotlin.com.intellij.util.io.IntToIntBtree.get(IntToIntBtree.java:179)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentBTreeEnumerator.enumerateImpl(PersistentBTreeEnumerator.java:592)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumeratorBase.lambda$doEnumerate$0(PersistentEnumeratorBase.java:268)
+	at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumeratorBase.catchCorruption(PersistentEnumeratorBase.java:673)
+	... 40 more
+e: Daemon compilation failed
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.compileWithDaemon(BaseCompilationOperationImpl.kt:222)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:91)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:55)
+	at org.jetbrains.kotlin.buildtools.internal.CancellableBuildOperationImpl.executeImpl(CancellableBuildOperationImpl.kt:58)
+	at org.jetbrains.kotlin.buildtools.internal.BuildOperationImpl.execute(BuildOperationImpl.kt:33)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation$lambda$1(KotlinToolchainsImpl.kt:74)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation(KotlinToolchainsImpl.kt:78)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.performCompilation(BuildToolsApiCompilationWork.kt:184)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.compileInDaemon(BuildToolsApiCompilationWork.kt:261)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:309)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.lang.AssertionError: java.lang.Exception: Could not close incremental caches in C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin: class-fq-name-to-source.tab, proto.tab, package-parts.tab
+	at org.jetbrains.kotlin.com.google.common.io.Closer.close(Closer.java:218)
+	at org.jetbrains.kotlin.incremental.IncrementalCachesManager.close(IncrementalCachesManager.kt:58)
+	at kotlin.io.CloseableKt.closeFinally(Closeable.kt:47)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:319)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:139)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:782)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:108)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:2046)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:712)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:587)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:828)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:705)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:704)
+	... 3 more
+Caused by: java.lang.Exception: Could not close incremental caches in C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin: class-fq-name-to-source.tab, proto.tab, package-parts.tab
+	at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.forEachMapSafe(BasicMapsOwner.kt:95)
+	at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.close(BasicMapsOwner.kt:53)
+	at org.jetbrains.kotlin.com.google.common.io.Closer.close(Closer.java:205)
+	... 24 more
+	Suppressed: java.lang.IllegalStateException: Storage for [C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab] is already registered
+		at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:410)
+		at org.jetbrains.kotlin.com.intellij.util.io.PagedFileStorage.<init>(PagedFileStorage.java:74)
+		at org.jetbrains.kotlin.com.intellij.util.io.ResizeableMappedFile.<init>(ResizeableMappedFile.java:71)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentBTreeEnumerator.<init>(PersistentBTreeEnumerator.java:130)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumerator.createDefaultEnumerator(PersistentEnumerator.java:53)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:166)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:141)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.buildImplementation(PersistentMapBuilder.java:91)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.build(PersistentMapBuilder.java:74)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:44)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:70)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.createMap(LazyStorage.kt:62)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.getStorageOrCreateNew(LazyStorage.kt:59)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.set(LazyStorage.kt:80)
+		at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.applyChanges(InMemoryStorage.kt:108)
+		at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.close(InMemoryStorage.kt:136)
+		at org.jetbrains.kotlin.incremental.storage.PersistentStorageWrapper.close(PersistentStorage.kt:124)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.forEachMapSafe(BasicMapsOwner.kt:87)
+		... 26 more
+		Suppressed: java.lang.Exception: Storage[C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab] registration stack trace
+			at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:437)
+			... 45 more
+	Suppressed: java.lang.IllegalStateException: Storage for [C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab] is already registered
+		at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:410)
+		at org.jetbrains.kotlin.com.intellij.util.io.PagedFileStorage.<init>(PagedFileStorage.java:74)
+		at org.jetbrains.kotlin.com.intellij.util.io.ResizeableMappedFile.<init>(ResizeableMappedFile.java:71)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentBTreeEnumerator.<init>(PersistentBTreeEnumerator.java:130)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumerator.createDefaultEnumerator(PersistentEnumerator.java:53)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:166)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:141)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.buildImplementation(PersistentMapBuilder.java:91)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.build(PersistentMapBuilder.java:74)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:44)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:70)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.createMap(LazyStorage.kt:62)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.getStorageOrCreateNew(LazyStorage.kt:59)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.set(LazyStorage.kt:80)
+		at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.applyChanges(InMemoryStorage.kt:108)
+		at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.close(InMemoryStorage.kt:136)
+		at org.jetbrains.kotlin.incremental.storage.PersistentStorageWrapper.close(PersistentStorage.kt:124)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.forEachMapSafe(BasicMapsOwner.kt:87)
+		... 26 more
+		Suppressed: java.lang.Exception: Storage[C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab] registration stack trace
+			at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:437)
+			... 45 more
+	Suppressed: java.lang.IllegalStateException: Storage for [C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab] is already registered
+		at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:410)
+		at org.jetbrains.kotlin.com.intellij.util.io.PagedFileStorage.<init>(PagedFileStorage.java:74)
+		at org.jetbrains.kotlin.com.intellij.util.io.ResizeableMappedFile.<init>(ResizeableMappedFile.java:71)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentBTreeEnumerator.<init>(PersistentBTreeEnumerator.java:130)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumerator.createDefaultEnumerator(PersistentEnumerator.java:53)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:166)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:141)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.buildImplementation(PersistentMapBuilder.java:91)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.build(PersistentMapBuilder.java:74)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:44)
+		at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:70)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.createMap(LazyStorage.kt:62)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.getStorageOrCreateNew(LazyStorage.kt:59)
+		at org.jetbrains.kotlin.incremental.storage.LazyStorage.set(LazyStorage.kt:80)
+		at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.applyChanges(InMemoryStorage.kt:108)
+		at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.close(InMemoryStorage.kt:136)
+		at org.jetbrains.kotlin.incremental.storage.PersistentStorageWrapper.close(PersistentStorage.kt:124)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.forEachMapSafe(BasicMapsOwner.kt:87)
+		... 26 more
+		Suppressed: java.lang.Exception: Storage[C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab] registration stack trace
+			at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:437)
+			... 45 more
+	Suppressed: java.lang.Exception: Could not close incremental caches in C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups: lookups.tab
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.forEachMapSafe(BasicMapsOwner.kt:95)
+		at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.close(BasicMapsOwner.kt:53)
+		at org.jetbrains.kotlin.incremental.LookupStorage.close(LookupStorage.kt:155)
+		... 25 more
+		Suppressed: java.lang.IllegalStateException: Storage for [C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab] is already registered
+			at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:410)
+			at org.jetbrains.kotlin.com.intellij.util.io.PagedFileStorage.<init>(PagedFileStorage.java:74)
+			at org.jetbrains.kotlin.com.intellij.util.io.ResizeableMappedFile.<init>(ResizeableMappedFile.java:71)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentBTreeEnumerator.<init>(PersistentBTreeEnumerator.java:130)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentEnumerator.createDefaultEnumerator(PersistentEnumerator.java:53)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:166)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapImpl.<init>(PersistentMapImpl.java:141)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.buildImplementation(PersistentMapBuilder.java:91)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentMapBuilder.build(PersistentMapBuilder.java:74)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:44)
+			at org.jetbrains.kotlin.com.intellij.util.io.PersistentHashMap.<init>(PersistentHashMap.java:70)
+			at org.jetbrains.kotlin.incremental.storage.LazyStorage.createMap(LazyStorage.kt:62)
+			at org.jetbrains.kotlin.incremental.storage.LazyStorage.getStorageOrCreateNew(LazyStorage.kt:59)
+			at org.jetbrains.kotlin.incremental.storage.LazyStorage.set(LazyStorage.kt:80)
+			at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.applyChanges(InMemoryStorage.kt:108)
+			at org.jetbrains.kotlin.incremental.storage.AppendableInMemoryStorage.applyChanges(InMemoryStorage.kt:179)
+			at org.jetbrains.kotlin.incremental.storage.InMemoryStorage.close(InMemoryStorage.kt:136)
+			at org.jetbrains.kotlin.incremental.storage.AppendableSetBasicMap.close(BasicMap.kt:157)
+			at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+			at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner$close$1.invoke(BasicMapsOwner.kt:53)
+			at org.jetbrains.kotlin.incremental.storage.BasicMapsOwner.forEachMapSafe(BasicMapsOwner.kt:87)
+			... 27 more
+			Suppressed: java.lang.Exception: Storage[C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\shared_preferences_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab] registration stack trace
+				at org.jetbrains.kotlin.com.intellij.util.io.FilePageCache.registerPagedFileStorage(FilePageCache.java:437)
+				... 47 more
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:mergeReleaseResources'.
+> Multiple task action failures occurred:
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ky\values-ky.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ro\values-ro.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v22\values-v22.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v25\values-v25.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-az\values-az.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v24\values-v24.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt-rPT\values-pt-rPT.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+   > A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+      > Resource compilation failed (C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\app\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zu\values-zu.xml (The system cannot find the path specified). Cause: null). Check logs for more details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':image_picker_android:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Could not delete 'C:\Users\HP\Desktop\Gondar_Smart_Traffic\mobile_app\build\image_picker_android\kotlin\compileReleaseKotlin\cacheable\last-build.bin'
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 3m
+Gradle task assembleRelease failed with exit code 1

@@ -1,0 +1,43 @@
+﻿Launching lib\main.dart on Chrome in debug mode...
+Waiting for connection from debug service on Chrome...          
+flutter : lib/config/app_theme.dart:73:18: 
+Error: The argument type 'CardTheme' can't be 
+assigned to the parameter type 
+'CardThemeData?'.
+At line:1 char:11
++ $output = flutter run -d chrome 
+--web-port=8080 "--dart-define=API_BA ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( 
+   lib/config/app_...ardThemeData?'.:String)  
+   [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandEr 
+   ror
+ 
+ - 'CardTheme' is from 'package:flutter/src/ma
+terial/card_theme.dart' ('/C:/src/flutter/pack
+ages/flutter/lib/src/material/card_theme.dart'
+).
+ - 'CardThemeData' is from 'package:flutter/sr
+c/material/card_theme.dart' ('/C:/src/flutter/
+packages/flutter/lib/src/material/card_theme.d
+art').
+      cardTheme: CardTheme(
+                 ^
+lib/config/app_theme.dart:186:20: Error: The 
+argument type 'TabBarTheme' can't be assigned 
+to the parameter type 'TabBarThemeData?'.
+ - 'TabBarTheme' is from 'package:flutter/src/
+material/tab_bar_theme.dart' ('/C:/src/flutter
+/packages/flutter/lib/src/material/tab_bar_the
+me.dart').
+ - 'TabBarThemeData' is from 'package:flutter/
+src/material/tab_bar_theme.dart' ('/C:/src/flu
+tter/packages/flutter/lib/src/material/tab_bar
+_theme.dart').
+      tabBarTheme: TabBarTheme(
+                   ^
+Waiting for connection from debug service on Chrome...             72.1s
+Failed to compile application.
+
