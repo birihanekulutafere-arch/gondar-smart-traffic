@@ -1,0 +1,11 @@
+﻿# Production dependencies
+-r requirements.txt
+
+# AI/ML dependencies (optional, for local development)
+ultralytics==8.3.52
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+
+# Testing
+pytest==8.3.4
+hypothesis==6.122.3
