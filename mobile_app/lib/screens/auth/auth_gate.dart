@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import 'login_screen.dart';
 import '../officer/officer_dashboard.dart';
 import '../driver/driver_dashboard.dart';
+import '../admin/admin_dashboard.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -41,9 +42,12 @@ class _AuthGateState extends State<AuthGate> {
       return const LoginScreen();
     }
 
-    // Route based on role
-    final role = auth.role;
-    if (role == 'Officer' || role == 'Admin') {
+    // Route based on role (case-insensitive)
+    final role = auth.role?.toLowerCase();
+    if (role == 'admin') {
+      return const AdminDashboard();
+    }
+    if (role == 'officer') {
       return const OfficerDashboard();
     }
     return const DriverDashboard();
