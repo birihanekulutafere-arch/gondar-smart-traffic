@@ -4,7 +4,7 @@ import sys
 import logging
 import traceback
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import declarative_base, sessionmaker
 
@@ -34,17 +34,23 @@ def _resolve_database_url() -> str:
 
 DATABASE_URL = _resolve_database_url()
 
-# Configure SSL/TLS for cloud MySQL (TiDB Cloud, Aiven, etc.)
+# Configure SSL/TLS for cloud MySQL (Aiven, etc.)
 connect_args = {}
 ssl_mode = os.getenv("DB_SSL_MODE", "PREFERRED")  # PREFERRED, REQUIRED, or DISABLED
-ssl_ca = os.getenv("DB_SSL_CA")  # Path to CA certificate if needed
 
 if ssl_mode.upper() != "DISABLED":
+    # For pymysql with Aiven Cloud MySQL, use ssl dictionary with ssl_mode
     ssl_config = {"ssl_mode": ssl_mode}
+    
+    # If CA certificate is provided, use it
+    ssl_ca = os.getenv("DB_SSL_CA")
     if ssl_ca:
         ssl_config["ssl_ca"] = ssl_ca
+    
     connect_args["ssl"] = ssl_config
-    logger.info(f"Database SSL mode: {ssl_mode}")
+    logger.info(f"Database SSL configured with mode: {ssl_mode}")
+else:
+    logger.info("Database SSL disabled")
 
 try:
     engine = create_engine(
@@ -133,7 +139,7 @@ def init_db():
         # Test database connection first
         logger.info("Testing database connection...")
         with engine.connect() as conn:
-            result = conn.execute("SELECT 1 AS test")
+            result = conn.execute(text("SELECT 1 AS test"))
             logger.info(f"Database connection test successful: {result.fetchone()}")
         
         logger.info("Creating database tables...")
@@ -142,12 +148,12 @@ def init_db():
         
         # Verify tables exist
         with engine.connect() as conn:
-            result = conn.execute("""
+            result = conn.execute(text("""
                 SELECT TABLE_NAME 
                 FROM INFORMATION_SCHEMA.TABLES 
                 WHERE TABLE_SCHEMA = DATABASE()
                 ORDER BY TABLE_NAME
-            """)
+            """))
             tables = [row[0] for row in result.fetchall()]
             logger.info(f"Tables in database: {tables}")
             
