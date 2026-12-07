@@ -1,4 +1,4 @@
-"""Fines router: CRUD /api/fines."""
+﻿"""Fines router: CRUD /api/fines."""
 
 from datetime import datetime, timezone
 from typing import Annotated
@@ -10,6 +10,7 @@ from auth import get_current_user, require_role
 from database import get_db
 from models import Fine, User
 from schemas import FineCreate, FineResponse
+from services.notification_service import create_notifications_for_fine
 
 router = APIRouter()
 
@@ -25,15 +26,17 @@ def _resolve_driver_plate(current_user: dict, db) -> str | None:
     return None
 
 
-
-
 @router.post("/fines", response_model=FineResponse, status_code=status.HTTP_201_CREATED)
 def create_fine(
     payload: FineCreate,
     db: Session = Depends(get_db),
     current_user: dict = Depends(require_role("Officer", "Admin")),
 ):
-    """Issue a new traffic fine."""
+    """
+    Issue a new traffic fine.
+    
+    Automatically creates notifications for all drivers with the matching plate number.
+    """
     issued_at = payload.issued_at or datetime.now(tz=timezone.utc).replace(tzinfo=None)
     fine = Fine(
         plate_number=payload.plate_number,
@@ -48,6 +51,16 @@ def create_fine(
     db.add(fine)
     db.commit()
     db.refresh(fine)
+    
+    # Create notifications for affected drivers
+    try:
+        notifications = create_notifications_for_fine(db, fine)
+        if notifications:
+            print(f"✓ Created {len(notifications)} notification(s) for fine_id={fine.id}")
+    except Exception as e:
+        # Log error but don't fail the fine creation
+        print(f"⚠ Notification creation failed for fine_id={fine.id}: {e}")
+    
     return fine
 
 
@@ -68,9 +81,15 @@ def list_fines(
         if role == "Driver":
             driver_plate = _resolve_driver_plate(current_user, db)
             if driver_plate is None:
-                raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Your account has no registered plate number.")
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Your account has no registered plate number."
+                )
             if driver_plate != plate_number.strip().upper():
-                raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied: you can only view fines for your own plate number")
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Access denied: you can only view fines for your own plate number"
+                )
         plate_number = plate_number.strip().upper()
         return db.query(Fine).filter(Fine.plate_number == plate_number).all()
 
@@ -112,7 +131,10 @@ def pay_fine(
         driver_plate = _resolve_driver_plate(current_user, db)
         fine_plate = str(fine.plate_number).strip().upper() if fine.plate_number else ""
         if driver_plate != fine_plate:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied: you can only pay fines for your own plate number")
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Access denied: you can only pay fines for your own plate number"
+            )
 
     if fine.payment_status == "Paid":
         raise HTTPException(

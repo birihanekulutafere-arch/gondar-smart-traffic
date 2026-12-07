@@ -1,5 +1,6 @@
-"""Authentication helpers: password hashing, JWT creation/validation, role guards."""
+﻿"""Authentication helpers: password hashing, JWT creation/validation, role guards."""
 
+import os
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
@@ -12,8 +13,10 @@ from passlib.context import CryptContext
 # Configuration
 # ---------------------------------------------------------------------------
 
-SECRET_KEY = "gondar-traffic-secret-key-change-in-production"
-ALGORITHM = "HS256"
+# SECURITY: Use environment variable in production
+# Default key for local development only - MUST be changed in production
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", "gondar-traffic-secret-key-change-in-production")
+ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_HOURS = 24
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -99,3 +102,29 @@ def require_role(*roles: str):
         return current_user
 
     return _dependency
+
+
+def require_admin() -> callable:
+    """
+    Convenience dependency that enforces Admin role only.
+    
+    Usage::
+    
+        @router.post("/admin/officers")
+        def create_officer(user=Depends(require_admin())):
+            ...
+    """
+    return require_role("Admin")
+
+
+def require_officer_or_admin() -> callable:
+    """
+    Convenience dependency that allows Officer or Admin roles.
+    
+    Usage::
+    
+        @router.post("/fines")
+        def create_fine(user=Depends(require_officer_or_admin())):
+            ...
+    """
+    return require_role("Officer", "Admin")

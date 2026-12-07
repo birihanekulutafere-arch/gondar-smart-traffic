@@ -16,16 +16,26 @@ build/
 mobile_app/build/
 backend/build/
 
-# Environment variables
+# Environment variables & secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.env
+local.properties
+
+# Firebase & service account credentials
+*service-account*.json
+*serviceAccountKey*.json
+firebase-*.json
+*credentials*.json
+google-services.json
 
 # Database files
 *.db
 *.sqlite
 *.sqlite3
 test_roads.db
+*.db-journal
 
 # Python cache
 __pycache__/
@@ -42,16 +52,28 @@ __pycache__/
 .pub-cache/
 .pub/
 *.iml
+.flutter-plugins-dependencies
 
 # Android
 *.apk
 *.ap_
 *.aab
-local.properties
 *.jks
+*.keystore
 captures/
 .externalNativeBuild/
 .cxx/
+google-services.json
+key.properties
+
+# iOS
+*.mobileprovision
+*.p12
+Pods/
+.symlinks/
+**/Flutter/App.framework
+**/Flutter/Flutter.framework
+**/Flutter/Flutter.podspec
 
 # IDE
 .vscode/
@@ -60,18 +82,35 @@ captures/
 *.swo
 *~
 .DS_Store
+*.code-workspace
 
 # Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Pytest
+# Pytest & Coverage
 .pytest_cache/
 .hypothesis/
 .coverage
+.coverage.*
 htmlcov/
+*.cover
 
 # Kiro
 .kiro/
 
-# Temporary Python scripts
+# Temporary files
 fix_*.py
+*.bak
+*.tmp
+*.temp
+
+# Large test files
+yolov8*.pt
+test_*.db
+
+# Backup files
+*.backup
+*_backup.*

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class AppConfig {
   static const String _defaultCloudUrl = 'https://gondar-smart-traffic.onrender.com';
@@ -12,7 +12,7 @@ class AppConfig {
       if (h == 'localhost' || h == '127.0.0.1' || h.isEmpty) {
         return _defaultCloudUrl;
       }
-      return 'http://$h:8001';
+      return _defaultCloudUrl;
     }
 
     return _defaultCloudUrl;
