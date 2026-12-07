@@ -2,6 +2,7 @@
 
 import sys
 import logging
+import traceback
 
 from sqlalchemy import create_engine
 from sqlalchemy.exc import SQLAlchemyError
@@ -25,7 +26,10 @@ def _resolve_database_url() -> str:
         db_pass = quote_plus(os.getenv("DB_PASSWORD", ""))
         db_name = os.getenv("DB_NAME", "gondar_traffic_db")
         auth = f"{db_user}:{db_pass}@" if db_pass else f"{db_user}@"
-        return f"mysql+pymysql://{auth}{db_host}:{db_port}/{db_name}"
+        url = f"mysql+pymysql://{auth}{db_host}:{db_port}/{db_name}"
+        logger.info(f"Database URL constructed from environment: {db_host}:{db_port}/{db_name}")
+        return url
+    logger.warning("No DATABASE_URL or DB_HOST found, using localhost default")
     return "mysql+pymysql://root:@localhost:3306/gondar_traffic_db"
 
 DATABASE_URL = _resolve_database_url()
@@ -40,12 +44,21 @@ if ssl_mode.upper() != "DISABLED":
     if ssl_ca:
         ssl_config["ssl_ca"] = ssl_ca
     connect_args["ssl"] = ssl_config
+    logger.info(f"Database SSL mode: {ssl_mode}")
 
-engine = create_engine(
-    DATABASE_URL, 
-    pool_pre_ping=True,
-    connect_args=connect_args
-)
+try:
+    engine = create_engine(
+        DATABASE_URL, 
+        pool_pre_ping=True,
+        connect_args=connect_args,
+        echo=False  # Set to True for SQL query logging during debugging
+    )
+    logger.info("Database engine created successfully")
+except Exception as e:
+    logger.error(f"Failed to create database engine: {str(e)}")
+    logger.error(traceback.format_exc())
+    raise
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
@@ -101,6 +114,7 @@ def _seed_roads():
     except SQLAlchemyError as exc:
         db.rollback()
         logger.error("Table 'roads': failed to seed default road routes: %s", exc)
+        logger.error(traceback.format_exc())
         raise
     finally:
         db.close()
@@ -108,18 +122,54 @@ def _seed_roads():
 
 def init_db():
     """Create all tables and seed default data. Called from the lifespan hook."""
+    logger.info("=== DATABASE INITIALIZATION START ===")
+    
     try:
         # Import models so SQLAlchemy's metadata knows about every table.
+        logger.info("Importing models...")
         import models  # noqa: F401, PLC0415
-
+        logger.info(f"Models imported successfully. Tables to create: {list(Base.metadata.tables.keys())}")
+        
+        # Test database connection first
+        logger.info("Testing database connection...")
+        with engine.connect() as conn:
+            result = conn.execute("SELECT 1 AS test")
+            logger.info(f"Database connection test successful: {result.fetchone()}")
+        
+        logger.info("Creating database tables...")
         Base.metadata.create_all(bind=engine)
         logger.info("Database tables created (or already exist).")
+        
+        # Verify tables exist
+        with engine.connect() as conn:
+            result = conn.execute("""
+                SELECT TABLE_NAME 
+                FROM INFORMATION_SCHEMA.TABLES 
+                WHERE TABLE_SCHEMA = DATABASE()
+                ORDER BY TABLE_NAME
+            """)
+            tables = [row[0] for row in result.fetchall()]
+            logger.info(f"Tables in database: {tables}")
+            
     except SQLAlchemyError as exc:
-        logger.error("Table 'all': failed to create database tables: %s", exc)
+        logger.error("CRITICAL: Failed to create database tables")
+        logger.error(f"Error type: {type(exc).__name__}")
+        logger.error(f"Error message: {str(exc)}")
+        logger.error(traceback.format_exc())
+        sys.exit(1)
+    except Exception as exc:
+        logger.error("CRITICAL: Unexpected error during table creation")
+        logger.error(f"Error type: {type(exc).__name__}")
+        logger.error(f"Error message: {str(exc)}")
+        logger.error(traceback.format_exc())
         sys.exit(1)
 
     try:
+        logger.info("Seeding default road data...")
         _seed_roads()
     except SQLAlchemyError as exc:
         logger.error("Table 'roads': failed to seed road data: %s", exc)
+        logger.error(traceback.format_exc())
         sys.exit(1)
+    
+    logger.info("=== DATABASE INITIALIZATION COMPLETE ===")
