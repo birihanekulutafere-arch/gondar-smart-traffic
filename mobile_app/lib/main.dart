@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'config/app_config.dart';
 import 'config/app_theme.dart';
 import 'providers/auth_provider.dart';
+import 'providers/notification_provider.dart';
 import 'screens/auth/auth_gate.dart';
 
 void main() async {
@@ -20,8 +21,11 @@ class GondarTrafficApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AuthProvider(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
+      ],
       child: MaterialApp(
         title: 'Gondar Smart Traffic',
         theme: AppTheme.lightTheme,
@@ -78,14 +82,23 @@ class InvalidConfigApp extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'The API base URL "${AppConfig.baseUrl}" is not a valid HTTP/HTTPS URL. '
-                  'Please update AppConfig.baseUrl in lib/config/app_config.dart.',
-                  textAlign: TextAlign.center,
+                  'The app is misconfigured. Please check AppConfig.baseUrl.',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.grey.shade700,
                     height: 1.5,
                   ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  'Current baseUrl: ${AppConfig.baseUrl}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTheme.statusAlert,
+                    fontFamily: 'monospace',
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
