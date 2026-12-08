@@ -1,10 +1,10 @@
-﻿"""Notification service for creating and sending driver notifications."""
+﻿"""Enhanced notification service with road incident broadcasting."""
 
 import logging
 from typing import List, Optional
 from sqlalchemy.orm import Session
 
-from models import User, Fine, Notification, DeviceToken
+from models import User, Fine, Road, Notification, DeviceToken
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +59,7 @@ def create_notifications_for_fine(db: Session, fine: Fine) -> List[Notification]
         notifications.append(notification)
         
         logger.info(
-            f"Created notification for driver_id={driver.id} "
+            f"Created fine notification for driver_id={driver.id} "
             f"(username={driver.username}) for fine_id={fine.id}"
         )
     
@@ -68,7 +68,19 @@ def create_notifications_for_fine(db: Session, fine: Fine) -> List[Notification]
     # Trigger FCM push notifications if configured
     for driver in drivers:
         try:
-            send_fcm_notification(db, driver.id, fine)
+            send_fcm_notification(
+                db, 
+                driver.id, 
+                title="New Traffic Violation",
+                body=f"{fine.violation_type.replace('_', ' ')} - ETB {fine.amount_etb} at {location_desc}",
+                data={
+                    "type": "fine_notification",
+                    "fine_id": str(fine.id),
+                    "plate_number": fine.plate_number,
+                    "violation_type": fine.violation_type,
+                    "amount_etb": str(fine.amount_etb),
+                }
+            )
         except Exception as e:
             logger.error(f"FCM push failed for driver_id={driver.id}: {e}")
             # Continue even if FCM fails - notification is still in database
@@ -76,14 +88,105 @@ def create_notifications_for_fine(db: Session, fine: Fine) -> List[Notification]
     return notifications
 
 
-def send_fcm_notification(db: Session, user_id: int, fine: Fine) -> bool:
+def create_notifications_for_road_incident(
+    db: Session, 
+    road: Road,
+    description: Optional[str] = None
+) -> List[Notification]:
+    """
+    Broadcast notification to ALL drivers about road status/incident.
+    
+    Args:
+        db: Database session
+        road: Road record with updated status
+        description: Optional custom description
+        
+    Returns:
+        List of created Notification records
+    """
+    # Get all active drivers
+    drivers = db.query(User).filter(User.role == "Driver").all()
+    
+    if not drivers:
+        logger.warning("No drivers found to notify about road incident")
+        return []
+    
+    location_desc = get_location_description(float(road.gps_lat), float(road.gps_lon))
+    
+    # Format violation summary for road status
+    status_emoji = {
+        "Accident": "🚨 ACCIDENT",
+        "Closed": "🚫 ROAD CLOSED",
+        "Construction": "🚧 CONSTRUCTION",
+        "Congested": "🚗 CONGESTED",
+        "Open": "✅ OPEN",
+    }
+    
+    status_text = status_emoji.get(road.road_status, road.road_status)
+    summary = f"{road.route_name}: {status_text}"
+    if description:
+        summary += f" - {description}"
+    elif road.description:
+        summary += f" - {road.description}"
+    
+    notifications = []
+    
+    for driver in drivers:
+        notification = Notification(
+            recipient_user_id=driver.id,
+            linked_fine_id=None,  # No fine for road incidents
+            linked_plate=None,
+            violation_summary=summary,
+            gondar_location=location_desc,
+            read_status="Unread"
+        )
+        db.add(notification)
+        notifications.append(notification)
+    
+    db.commit()
+    
+    logger.info(
+        f"Created {len(notifications)} road incident notifications "
+        f"for route={road.route_name}, status={road.road_status}"
+    )
+    
+    # Broadcast FCM to all drivers
+    for driver in drivers:
+        try:
+            send_fcm_notification(
+                db,
+                driver.id,
+                title=f"Road Alert: {road.route_name}",
+                body=f"{status_text} at {location_desc}",
+                data={
+                    "type": "road_incident",
+                    "road_id": str(road.id),
+                    "route_name": road.route_name,
+                    "road_status": road.road_status,
+                }
+            )
+        except Exception as e:
+            logger.error(f"FCM broadcast failed for driver_id={driver.id}: {e}")
+    
+    return notifications
+
+
+def send_fcm_notification(
+    db: Session, 
+    user_id: int,
+    title: str,
+    body: str,
+    data: dict
+) -> bool:
     """
     Send FCM push notification to driver's registered devices.
     
     Args:
         db: Database session
         user_id: Driver user ID
-        fine: Fine record for notification content
+        title: Notification title
+        body: Notification body text
+        data: Custom data payload
         
     Returns:
         True if at least one notification was sent successfully
@@ -106,32 +209,24 @@ def send_fcm_notification(db: Session, user_id: int, fine: Fine) -> bool:
     try:
         from firebase_admin import messaging
         
-        location_desc = get_location_description(float(fine.gps_lat), float(fine.gps_lon))
-        
-        # Construct FCM message
-        message_title = "New Traffic Violation"
-        message_body = (
-            f"{fine.violation_type.replace('_', ' ')} - "
-            f"ETB {fine.amount_etb} at {location_desc}"
-        )
-        
         success_count = 0
         
         for device_token in device_tokens:
             try:
                 message = messaging.Message(
                     notification=messaging.Notification(
-                        title=message_title,
-                        body=message_body,
+                        title=title,
+                        body=body,
                     ),
-                    data={
-                        "type": "fine_notification",
-                        "fine_id": str(fine.id),
-                        "plate_number": fine.plate_number,
-                        "violation_type": fine.violation_type,
-                        "amount_etb": str(fine.amount_etb),
-                    },
+                    data=data,
                     token=device_token.token,
+                    android=messaging.AndroidConfig(
+                        priority='high',
+                        notification=messaging.AndroidNotification(
+                            channel_id='traffic_notifications',
+                            sound='default',
+                        ),
+                    ),
                 )
                 
                 response = messaging.send(message)
