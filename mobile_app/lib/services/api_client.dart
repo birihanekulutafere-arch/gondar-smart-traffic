@@ -70,6 +70,37 @@ class ApiClient {
     }
   }
 
+  static Future<dynamic> put(String path,
+      {Map<String, dynamic>? body}) async {
+    _validateBaseUrl();
+    final uri = Uri.parse('${AppConfig.baseUrl}$path');
+    try {
+      final response = await http.put(
+        uri,
+        headers: _headers,
+        body: body != null ? jsonEncode(body) : null,
+      );
+      return _handleResponse(response);
+    } on http.ClientException catch (e) {
+      throw ApiException(0, 'Network error: $e');
+    } catch (e) {
+      throw ApiException(0, 'Request failed: $e');
+    }
+  }
+
+  static Future<dynamic> delete(String path) async {
+    _validateBaseUrl();
+    final uri = Uri.parse('${AppConfig.baseUrl}$path');
+    try {
+      final response = await http.delete(uri, headers: _headers);
+      return _handleResponse(response);
+    } on http.ClientException catch (e) {
+      throw ApiException(0, 'Network error: $e');
+    } catch (e) {
+      throw ApiException(0, 'Request failed: $e');
+    }
+  }
+
   /// Upload raw bytes as multipart/form-data.
   ///
   /// Uses [http.MultipartFile.fromBytes] which works on both web and native.

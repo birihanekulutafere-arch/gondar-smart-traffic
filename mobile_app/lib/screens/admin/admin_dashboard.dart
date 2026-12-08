@@ -1,7 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import 'register_officer_screen.dart';
+import 'statistics_screen.dart';
+import 'manage_users_screen.dart';
 
 class AdminDashboard extends StatelessWidget {
   const AdminDashboard({super.key});
@@ -128,13 +130,12 @@ class AdminDashboard extends StatelessWidget {
                             description: 'System and traffic statistics',
                             color: colorScheme.secondaryContainer,
                             iconColor: colorScheme.secondary,
-                            onTap: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Statistics feature coming soon'),
-                                ),
-                              );
-                            },
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const StatisticsScreen(),
+                              ),
+                            ),
                           ),
                           _ActionCard(
                             icon: Icons.people,
@@ -142,13 +143,12 @@ class AdminDashboard extends StatelessWidget {
                             description: 'View and manage user accounts',
                             color: colorScheme.tertiaryContainer,
                             iconColor: colorScheme.tertiary,
-                            onTap: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('User management coming soon'),
-                                ),
-                              );
-                            },
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const ManageUsersScreen(),
+                              ),
+                            ),
                           ),
                         ],
                       );
@@ -237,4 +237,3 @@ class _ActionCard extends StatelessWidget {
     );
   }
 }
-
