@@ -4,6 +4,9 @@ import '../../providers/auth_provider.dart';
 import 'register_officer_screen.dart';
 import 'statistics_screen.dart';
 import 'manage_users_screen.dart';
+import '../officer/scan_plate_screen.dart';
+import '../officer/issue_fine_screen.dart';
+import '../officer/report_road_screen.dart';
 
 class AdminDashboard extends StatelessWidget {
   const AdminDashboard({super.key});
@@ -28,7 +31,7 @@ class AdminDashboard extends StatelessWidget {
       body: Center(
         child: Container(
           constraints: const BoxConstraints(maxWidth: 1200),
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,68 +96,144 @@ class AdminDashboard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
+                
+                // Admin Management Section
                 Text(
-                  'Admin Actions',
+                  'Admin Management',
                   style: Theme.of(context)
                       .textTheme
                       .titleLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 16),
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
-                      return GridView.count(
-                        crossAxisCount: crossAxisCount,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                        childAspectRatio: 1.1,
-                        children: [
-                          _ActionCard(
-                            icon: Icons.person_add,
-                            label: 'Register Officer',
-                            description: 'Create new traffic officer account',
-                            color: colorScheme.primaryContainer,
-                            iconColor: colorScheme.primary,
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const RegisterOfficerScreen(),
-                              ),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
+                    return GridView.count(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      crossAxisCount: crossAxisCount,
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                      childAspectRatio: 1.1,
+                      children: [
+                        _ActionCard(
+                          icon: Icons.person_add,
+                          label: 'Register Officer',
+                          description: 'Create new traffic officer account',
+                          color: colorScheme.primaryContainer,
+                          iconColor: colorScheme.primary,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const RegisterOfficerScreen(),
                             ),
                           ),
-                          _ActionCard(
-                            icon: Icons.dashboard,
-                            label: 'View Statistics',
-                            description: 'System and traffic statistics',
-                            color: colorScheme.secondaryContainer,
-                            iconColor: colorScheme.secondary,
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const StatisticsScreen(),
-                              ),
+                        ),
+                        _ActionCard(
+                          icon: Icons.dashboard,
+                          label: 'View Statistics',
+                          description: 'System and traffic statistics',
+                          color: colorScheme.secondaryContainer,
+                          iconColor: colorScheme.secondary,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const StatisticsScreen(),
                             ),
                           ),
-                          _ActionCard(
-                            icon: Icons.people,
-                            label: 'Manage Users',
-                            description: 'View and manage user accounts',
-                            color: colorScheme.tertiaryContainer,
-                            iconColor: colorScheme.tertiary,
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const ManageUsersScreen(),
-                              ),
+                        ),
+                        _ActionCard(
+                          icon: Icons.people,
+                          label: 'Manage Users',
+                          description: 'View and manage user accounts',
+                          color: colorScheme.tertiaryContainer,
+                          iconColor: colorScheme.tertiary,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ManageUsersScreen(),
                             ),
                           ),
-                        ],
-                      );
-                    },
-                  ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
+                
+                const SizedBox(height: 32),
+                
+                // Traffic Officer Actions Section
+                Text(
+                  'Traffic Officer Actions',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Admin can also perform officer duties',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                ),
+                const SizedBox(height: 16),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
+                    return GridView.count(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      crossAxisCount: crossAxisCount,
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                      childAspectRatio: 1.1,
+                      children: [
+                        _ActionCard(
+                          icon: Icons.camera_alt,
+                          label: 'Scan Plate',
+                          description: 'AI-powered license plate scanning',
+                          color: const Color(0xFFE3F2FD),
+                          iconColor: const Color(0xFF1976D2),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ScanPlateScreen(),
+                            ),
+                          ),
+                        ),
+                        _ActionCard(
+                          icon: Icons.receipt_long,
+                          label: 'Issue Fine',
+                          description: 'Issue traffic fine with notification',
+                          color: const Color(0xFFFFF3E0),
+                          iconColor: const Color(0xFFF57C00),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const IssueFineScreen(),
+                            ),
+                          ),
+                        ),
+                        _ActionCard(
+                          icon: Icons.warning_amber,
+                          label: 'Report Incident',
+                          description: 'Report road status or incident',
+                          color: const Color(0xFFFFEBEE),
+                          iconColor: const Color(0xFFD32F2F),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ReportRoadScreen(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 16),
               ],
             ),
           ),
