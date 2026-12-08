@@ -1,17 +1,8 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'api_client.dart';
-
-/// Handle background FCM messages
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  debugPrint('Background message: ${message.messageId}');
-}
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -20,10 +11,8 @@ class NotificationService {
 
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
-  FirebaseMessaging? _firebaseMessaging;
   Timer? _pollingTimer;
   bool _isInitialized = false;
-  bool _fcmAvailable = false;
 
   /// Callback when notification is tapped
   Function(Map<String, dynamic>)? onNotificationTapped;
@@ -35,11 +24,8 @@ class NotificationService {
     // Initialize local notifications
     await _initializeLocalNotifications();
 
-    // Try to initialize Firebase (optional)
-    await _initializeFirebase();
-
     _isInitialized = true;
-    debugPrint('NotificationService initialized (FCM: $_fcmAvailable)');
+    debugPrint('NotificationService initialized (polling mode)');
   }
 
   Future<void> _initializeLocalNotifications() async {
@@ -86,82 +72,6 @@ class NotificationService {
 
     if (androidPlugin != null) {
       await androidPlugin.requestNotificationsPermission();
-    }
-  }
-
-  Future<void> _initializeFirebase() async {
-    try {
-      await Firebase.initializeApp();
-      _firebaseMessaging = FirebaseMessaging.instance;
-
-      // Request permission
-      final settings = await _firebaseMessaging!.requestPermission(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
-
-      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-        _fcmAvailable = true;
-
-        // Get FCM token
-        final token = await _firebaseMessaging!.getToken();
-        if (token != null) {
-          await _registerFcmToken(token);
-        }
-
-        // Listen for token refresh
-        _firebaseMessaging!.onTokenRefresh.listen(_registerFcmToken);
-
-        // Handle foreground messages
-        FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
-
-        // Handle background message handler
-        FirebaseMessaging.onBackgroundMessage(
-          _firebaseMessagingBackgroundHandler,
-        );
-
-        // Handle notification taps
-        FirebaseMessaging.onMessageOpenedApp.listen(_handleMessageTap);
-
-        debugPrint('Firebase initialized with token: ${token?.substring(0, 20)}...');
-      }
-    } catch (e) {
-      debugPrint('Firebase initialization failed: $e');
-      _fcmAvailable = false;
-    }
-  }
-
-  Future<void> _registerFcmToken(String token) async {
-    try {
-      await ApiClient.post('/api/fcm/register-token', body: {
-        'fcm_token': token,
-      });
-      debugPrint('FCM token registered successfully');
-    } catch (e) {
-      debugPrint('Failed to register FCM token: $e');
-    }
-  }
-
-  void _handleForegroundMessage(RemoteMessage message) {
-    debugPrint('Foreground FCM message: ${message.messageId}');
-
-    final notification = message.notification;
-    final data = message.data;
-
-    if (notification != null) {
-      _showLocalNotification(
-        title: notification.title ?? 'Gondar Smart Traffic',
-        body: notification.body ?? '',
-        payload: jsonEncode(data),
-      );
-    }
-  }
-
-  void _handleMessageTap(RemoteMessage message) {
-    debugPrint('Notification tapped: ${message.messageId}');
-    if (onNotificationTapped != null) {
-      onNotificationTapped!(message.data);
     }
   }
 
@@ -212,13 +122,8 @@ class NotificationService {
     );
   }
 
-  /// Start polling for notifications (fallback if FCM unavailable)
+  /// Start polling for notifications
   void startPolling({Duration interval = const Duration(minutes: 2)}) {
-    if (_fcmAvailable) {
-      debugPrint('FCM available - polling not needed');
-      return;
-    }
-
     stopPolling();
     debugPrint('Starting notification polling (interval: $interval)');
 
