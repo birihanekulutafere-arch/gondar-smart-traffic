@@ -1,4 +1,4 @@
-﻿"""Roads router: CRUD /api/roads with notification broadcasting."""
+"""Roads router: CRUD /api/roads with notification broadcasting."""
 
 from datetime import datetime, timezone
 
@@ -9,7 +9,10 @@ from auth import get_current_user, require_role
 from database import get_db
 from models import Road
 from schemas import RoadCreate, RoadResponse
-from services.notification_service import create_notifications_for_road_incident
+from services.notification_service import (
+    create_notifications_for_road_incident,
+    create_notifications_for_road_reopening
+)
 
 router = APIRouter()
 
@@ -26,20 +29,28 @@ def upsert_road(
     """
     Create or update a road status record (upsert by route_name).
     
-    Automatically broadcasts notifications to all drivers if status is
-    Accident, Closed, or Construction.
+    Automatically broadcasts notifications to all drivers:
+    - If status changes TO an alert status (Accident/Closed/Construction)
+    - If status changes FROM an alert status TO Open (road reopening)
     """
     now = datetime.now(tz=timezone.utc).replace(tzinfo=None)
     road = db.query(Road).filter(Road.route_name == payload.route_name).first()
     
     is_new_incident = False
+    is_reopening = False
     old_status = road.road_status if road else None
 
     if road:
-        # Check if status changed to an alert status
+        # Check for new incident (transition to alert status)
         if (payload.road_status in ALERT_STATUSES and 
             road.road_status != payload.road_status):
             is_new_incident = True
+        
+        # Check for reopening (transition from alert status to Open)
+        # Note: Congested->Open is NOT considered a reopening
+        if (road.road_status in ALERT_STATUSES and
+            payload.road_status == "Open"):
+            is_reopening = True
         
         road.road_status = payload.road_status
         road.gps_lat = payload.gps_lat
@@ -64,9 +75,16 @@ def upsert_road(
     db.commit()
     db.refresh(road)
     
-    # Broadcast notification to all drivers if incident detected
-    if is_new_incident:
-        try:
+    # Send appropriate notifications based on transition
+    try:
+        if is_reopening:
+            notifications = create_notifications_for_road_reopening(db, road)
+            if notifications:
+                print(
+                    f"? Broadcast {len(notifications)} road reopening notifications "
+                    f"for route={road.route_name} (was: {old_status}, now: Open)"
+                )
+        elif is_new_incident:
             notifications = create_notifications_for_road_incident(
                 db, 
                 road,
@@ -74,14 +92,14 @@ def upsert_road(
             )
             if notifications:
                 print(
-                    f"✓ Broadcast {len(notifications)} road incident notifications "
+                    f"? Broadcast {len(notifications)} road incident notifications "
                     f"for route={road.route_name}, status={road.road_status}"
                 )
-        except Exception as e:
-            # Log error but don't fail the road update
-            print(
-                f"⚠ Notification broadcast failed for route={road.route_name}: {e}"
-            )
+    except Exception as e:
+        # Log error but don't fail the road update
+        print(
+            f"? Notification broadcast failed for route={road.route_name}: {e}"
+        )
     
     return road
 

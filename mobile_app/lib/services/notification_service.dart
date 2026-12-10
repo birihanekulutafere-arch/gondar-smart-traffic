@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'api_client.dart';
-
+import 'connectivity_monitor.dart';
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
@@ -11,8 +11,10 @@ class NotificationService {
 
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
+  final ConnectivityMonitor _connectivityMonitor = ConnectivityMonitor();
   Timer? _pollingTimer;
   bool _isInitialized = false;
+  Set<int> _previousNotificationIds = {};
 
   /// Callback when notification is tapped
   Function(Map<String, dynamic>)? onNotificationTapped;
@@ -24,8 +26,15 @@ class NotificationService {
     // Initialize local notifications
     await _initializeLocalNotifications();
 
+    // Set up connectivity monitoring
+    _connectivityMonitor.onConnectivityRestored = () {
+      debugPrint('Connectivity restored - syncing notifications immediately');
+      syncNotifications();
+    };
+    _connectivityMonitor.startMonitoring();
+
     _isInitialized = true;
-    debugPrint('NotificationService initialized (polling mode)');
+    debugPrint('NotificationService initialized (polling mode with connectivity awareness)');
   }
 
   Future<void> _initializeLocalNotifications() async {
@@ -71,15 +80,19 @@ class NotificationService {
             AndroidFlutterLocalNotificationsPlugin>();
 
     if (androidPlugin != null) {
-      await androidPlugin.requestNotificationsPermission();
+      final granted = await androidPlugin.requestNotificationsPermission();
+      debugPrint('Android notification permission granted: $granted');
     }
   }
 
   void _onNotificationResponse(NotificationResponse response) {
-    if (response.payload != null && onNotificationTapped != null) {
+    if (response.payload != null) {
       try {
         final data = jsonDecode(response.payload!) as Map<String, dynamic>;
-        onNotificationTapped!(data);
+        debugPrint('Notification tapped: $data');
+        
+        // Store for deep linking when app is ready
+        onNotificationTapped?.call(data);
       } catch (e) {
         debugPrint('Failed to parse notification payload: $e');
       }
@@ -88,9 +101,10 @@ class NotificationService {
 
   /// Show local notification
   Future<void> _showLocalNotification({
+    required int id,
     required String title,
     required String body,
-    String? payload,
+    Map<String, dynamic>? data,
   }) async {
     const androidDetails = AndroidNotificationDetails(
       'traffic_notifications',
@@ -100,6 +114,7 @@ class NotificationService {
       priority: Priority.high,
       enableVibration: true,
       playSound: true,
+      showWhen: true,
     );
 
     const iosDetails = DarwinNotificationDetails(
@@ -113,12 +128,96 @@ class NotificationService {
       iOS: iosDetails,
     );
 
+    final payload = data != null ? jsonEncode(data) : null;
+
     await _localNotifications.show(
-      DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      id,
       title,
       body,
       details,
       payload: payload,
+    );
+  }
+
+  /// Sync notifications and show system notifications for new ones
+  Future<void> syncNotifications() async {
+    try {
+      final notifications = await ApiClient.get('/api/notifications');
+      
+      if (notifications is! List) return;
+
+      // Find unread notifications
+      final unreadNotifications = notifications
+          .where((n) => n['read_status'] == 'Unread')
+          .toList();
+
+      if (unreadNotifications.isEmpty) {
+        debugPrint('No unread notifications');
+        return;
+      }
+
+      // Detect NEW notifications (not seen in previous poll)
+      final currentIds = unreadNotifications
+          .map((n) => n['id'] as int)
+          .toSet();
+
+      final newIds = currentIds.difference(_previousNotificationIds);
+
+      if (newIds.isNotEmpty) {
+        debugPrint('Found ${newIds.length} NEW unread notification(s)');
+
+        // Show system notification for each new notification
+        for (final notification in unreadNotifications) {
+          if (newIds.contains(notification['id'])) {
+            await _showSystemNotificationForItem(notification);
+          }
+        }
+      }
+
+      // Update previous state
+      _previousNotificationIds = currentIds;
+    } catch (e) {
+      debugPrint('Sync failed: $e');
+    }
+  }
+
+  Future<void> _showSystemNotificationForItem(
+    Map<String, dynamic> notification,
+  ) async {
+    final notificationId = notification['id'] as int;
+    final summary = notification['violation_summary'] ?? '';
+    final location = notification['gondar_location'] ?? '';
+    
+    // Determine notification type and title
+    String title = 'Traffic Alert';
+    if (summary.contains('REOPENED')) {
+      title = '? Road Reopened';
+    } else if (summary.contains('ACCIDENT') || 
+               summary.contains('CLOSED') || 
+               summary.contains('CONSTRUCTION')) {
+      title = '?? Road Alert';
+    } else if (notification['linked_fine_id'] != null) {
+      title = '?? New Traffic Fine';
+    }
+
+    final body = '$summary\n$location';
+
+    // Build payload for deep linking
+    final payload = <String, dynamic>{
+      'notification_id': notificationId,
+    };
+    if (notification['linked_fine_id'] != null) {
+      payload['fine_id'] = notification['linked_fine_id'];
+    }
+    if (notification['linked_plate'] != null) {
+      payload['plate_number'] = notification['linked_plate'];
+    }
+
+    await _showLocalNotification(
+      id: notificationId,
+      title: title,
+      body: body,
+      data: payload,
     );
   }
 
@@ -127,10 +226,10 @@ class NotificationService {
     stopPolling();
     debugPrint('Starting notification polling (interval: $interval)');
 
-    _pollingTimer = Timer.periodic(interval, (_) => _pollNotifications());
+    _pollingTimer = Timer.periodic(interval, (_) => syncNotifications());
     
-    // Poll immediately
-    _pollNotifications();
+    // Sync immediately
+    syncNotifications();
   }
 
   /// Stop polling
@@ -139,32 +238,7 @@ class NotificationService {
     _pollingTimer = null;
   }
 
-  Future<void> _pollNotifications() async {
-    try {
-      final notifications = await ApiClient.get('/api/notifications');
-      
-      if (notifications is List && notifications.isNotEmpty) {
-        // Find unread notifications
-        final unread = notifications.where((n) => n['read_status'] == 'Unread');
-        
-        if (unread.isNotEmpty) {
-          debugPrint('Polled ${unread.length} unread notification(s)');
-          
-          // Show local notification for the most recent unread
-          final latest = unread.first;
-          await _showLocalNotification(
-            title: 'New Traffic Notification',
-            body: latest['violation_summary'] ?? '',
-            payload: jsonEncode({'notification_id': latest['id']}),
-          );
-        }
-      }
-    } catch (e) {
-      debugPrint('Polling failed: $e');
-    }
-  }
-
-  /// Manually check for new notifications
+  /// Manually fetch notifications
   Future<List<Map<String, dynamic>>> fetchNotifications() async {
     try {
       final result = await ApiClient.get('/api/notifications');
@@ -184,6 +258,10 @@ class NotificationService {
       await ApiClient.post(
         '/api/notifications/$notificationId/mark-read',
       );
+      
+      // Remove from previous IDs so it won't trigger again
+      _previousNotificationIds.remove(notificationId);
+      
       return true;
     } catch (e) {
       debugPrint('Failed to mark notification as read: $e');
@@ -194,5 +272,6 @@ class NotificationService {
   /// Dispose resources
   void dispose() {
     stopPolling();
+    _connectivityMonitor.dispose();
   }
 }
