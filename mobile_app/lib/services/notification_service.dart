@@ -17,7 +17,7 @@ class NotificationService {
   
   Timer? _pollingTimer;
   bool _isInitialized = false;
-  Set<int> _seenNotificationIds = {};
+  int _lastSeenNotificationId = 0;
 
   /// Callback when notification is tapped
   Function(Map<String, dynamic>)? onNotificationTapped;
@@ -26,8 +26,8 @@ class NotificationService {
   Future<void> initialize() async {
     if (_isInitialized) return;
 
-    // Load previously seen notification IDs
-    await _loadSeenNotificationIds();
+    // Load last seen notification ID
+    await _loadLastSeenNotificationId();
 
     // Initialize local notifications
     await _initializeLocalNotifications();
@@ -40,28 +40,28 @@ class NotificationService {
     _connectivityMonitor.startMonitoring();
 
     _isInitialized = true;
-    debugPrint('NotificationService initialized');
+    debugPrint('NotificationService initialized (last_seen_id: $_lastSeenNotificationId)');
   }
 
-  Future<void> _loadSeenNotificationIds() async {
+  Future<void> _loadLastSeenNotificationId() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final savedIds = prefs.getStringList('seen_notification_ids') ?? [];
-      _seenNotificationIds = savedIds.map((id) => int.tryParse(id) ?? -1).toSet();
-      _seenNotificationIds.remove(-1);
-      debugPrint('Loaded ${_seenNotificationIds.length} seen notification IDs');
+      _lastSeenNotificationId = prefs.getInt('last_seen_notification_id') ?? 0;
+      debugPrint('Loaded last_seen_notification_id: $_lastSeenNotificationId');
     } catch (e) {
-      debugPrint('Failed to load seen notification IDs: $e');
+      debugPrint('Failed to load last_seen_notification_id: $e');
+      _lastSeenNotificationId = 0;
     }
   }
 
-  Future<void> _saveSeenNotificationIds() async {
+  Future<void> _saveLastSeenNotificationId(int id) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final ids = _seenNotificationIds.map((id) => id.toString()).toList();
-      await prefs.setStringList('seen_notification_ids', ids);
+      await prefs.setInt('last_seen_notification_id', id);
+      _lastSeenNotificationId = id;
+      debugPrint('Saved last_seen_notification_id: $id');
     } catch (e) {
-      debugPrint('Failed to save seen notification IDs: $e');
+      debugPrint('Failed to save last_seen_notification_id: $e');
     }
   }
 
@@ -167,45 +167,43 @@ class NotificationService {
     );
   }
 
-  /// Sync notifications and show system notifications for NEW ones only
+  /// Sync notifications and show system notifications for NEW ones only (ID > last_seen_id)
   Future<void> syncNotifications() async {
     try {
       final notifications = await ApiClient.get('/api/notifications');
       
       if (notifications is! List) return;
 
-      // Find unread notifications
-      final unreadNotifications = notifications
-          .where((n) => n['read_status'] == 'Unread')
-          .toList();
+      // Find unread notifications with ID > last_seen_notification_id
+      final newNotifications = notifications.where((n) {
+        final id = n['id'] as int;
+        final isUnread = n['read_status'] == 'Unread';
+        return isUnread && id > _lastSeenNotificationId;
+      }).toList();
 
-      if (unreadNotifications.isEmpty) {
-        debugPrint('No unread notifications');
+      if (newNotifications.isEmpty) {
+        debugPrint('No new notifications (all IDs <= $_lastSeenNotificationId)');
         return;
       }
 
-      // Detect BRAND NEW notifications (never seen before)
-      final currentIds = unreadNotifications
-          .map((n) => n['id'] as int)
-          .toSet();
+      // Sort by ID to show oldest first
+      newNotifications.sort((a, b) => (a['id'] as int).compareTo(b['id'] as int));
 
-      final newIds = currentIds.difference(_seenNotificationIds);
+      debugPrint('Found ${newNotifications.length} NEW notification(s) with ID > $_lastSeenNotificationId');
 
-      if (newIds.isNotEmpty) {
-        debugPrint('Found ${newIds.length} BRAND NEW notification(s)');
-
-        // Show system notification for each NEW notification
-        for (final notification in unreadNotifications) {
-          if (newIds.contains(notification['id'])) {
-            await _showSystemNotificationForItem(notification);
-            _seenNotificationIds.add(notification['id'] as int);
-          }
+      // Show system notification for each NEW notification
+      int maxId = _lastSeenNotificationId;
+      for (final notification in newNotifications) {
+        await _showSystemNotificationForItem(notification);
+        final notifId = notification['id'] as int;
+        if (notifId > maxId) {
+          maxId = notifId;
         }
+      }
 
-        // Save updated seen IDs
-        await _saveSeenNotificationIds();
-      } else {
-        debugPrint('No new notifications (all previously seen)');
+      // Update last_seen_notification_id to the highest ID shown
+      if (maxId > _lastSeenNotificationId) {
+        await _saveLastSeenNotificationId(maxId);
       }
     } catch (e) {
       debugPrint('Sync failed: $e');
@@ -253,7 +251,7 @@ class NotificationService {
       data: payload,
     );
 
-    debugPrint('Showed system notification for ID $notificationId: $title');
+    debugPrint('?? Showed system notification ID $notificationId: $title');
   }
 
   /// Start polling for notifications
