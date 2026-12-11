@@ -17,6 +17,7 @@ class NotificationService {
   
   Timer? _pollingTimer;
   bool _isInitialized = false;
+  bool _isSyncing = false;  // ? FIX: Sync lock to prevent race conditions
   int _lastSeenNotificationId = 0;
 
   /// Callback when notification is tapped
@@ -169,6 +170,14 @@ class NotificationService {
 
   /// Sync notifications and show system notifications for NEW ones only (ID > last_seen_id)
   Future<void> syncNotifications() async {
+    // ? FIX: Prevent concurrent sync calls (race condition protection)
+    if (_isSyncing) {
+      debugPrint('Sync already in progress, skipping duplicate call');
+      return;
+    }
+    
+    _isSyncing = true;
+    
     try {
       final notifications = await ApiClient.get('/api/notifications');
       
@@ -191,22 +200,31 @@ class NotificationService {
 
       debugPrint('Found ${newNotifications.length} NEW notification(s) with ID > $_lastSeenNotificationId');
 
-      // Show system notification for each NEW notification
-      int maxId = _lastSeenNotificationId;
+      // ? FIX: Calculate max ID and update ATOMICALLY before showing notifications
+      // This prevents race conditions where duplicate syncs could show same notifications
+      final maxId = newNotifications
+          .map((n) => n['id'] as int)
+          .reduce((a, b) => a > b ? a : b);
+      
+      // Update last_seen_id IMMEDIATELY (atomic operation)
+      await _saveLastSeenNotificationId(maxId);
+      debugPrint('Updated last_seen_notification_id: $_lastSeenNotificationId ? $maxId (BEFORE showing)');
+
+      // Now show system notifications (even if this fails, we won't see duplicates)
       for (final notification in newNotifications) {
-        await _showSystemNotificationForItem(notification);
-        final notifId = notification['id'] as int;
-        if (notifId > maxId) {
-          maxId = notifId;
+        try {
+          await _showSystemNotificationForItem(notification);
+        } catch (e) {
+          debugPrint('Failed to show notification ${notification['id']}: $e');
+          // Continue showing other notifications even if one fails
         }
       }
-
-      // Update last_seen_notification_id to the highest ID shown
-      if (maxId > _lastSeenNotificationId) {
-        await _saveLastSeenNotificationId(maxId);
-      }
+      
+      debugPrint('? Sync completed: Showed ${newNotifications.length} notification(s)');
     } catch (e) {
       debugPrint('Sync failed: $e');
+    } finally {
+      _isSyncing = false;
     }
   }
 
@@ -216,7 +234,8 @@ class NotificationService {
     final notificationId = notification['id'] as int;
     final summary = notification['violation_summary'] ?? '';
     final location = notification['gondar_location'] ?? '';
-    final createdAt = notification['created_at'] ?? '';
+    // ? FIX: Use 'timestamp' instead of 'created_at' (matches backend schema)
+    final timestamp = notification['timestamp'] ?? '';
     
     // Determine notification type and title
     String title = 'Traffic Alert';
@@ -235,7 +254,8 @@ class NotificationService {
     // Build payload for deep linking
     final payload = <String, dynamic>{
       'notification_id': notificationId,
-      'created_at': createdAt,
+      // ? FIX: Use 'timestamp' field (was incorrectly using 'created_at')
+      'timestamp': timestamp,
     };
     if (notification['linked_fine_id'] != null) {
       payload['fine_id'] = notification['linked_fine_id'];
