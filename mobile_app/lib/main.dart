@@ -1,5 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'config/app_config.dart';
 import 'config/app_theme.dart';
 import 'providers/auth_provider.dart';
@@ -8,11 +9,18 @@ import 'screens/auth/auth_gate.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Validate base URL
   final uri = Uri.tryParse(AppConfig.baseUrl);
   if (uri == null || !uri.scheme.startsWith('http')) {
     runApp(const InvalidConfigApp());
     return;
   }
+  
+  // Store base URL for background tasks
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString('base_url', AppConfig.baseUrl);
+  
   runApp(const GondarTrafficApp());
 }
 
