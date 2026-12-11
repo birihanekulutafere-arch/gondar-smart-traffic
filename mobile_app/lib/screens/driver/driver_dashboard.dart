@@ -1,9 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/fine_provider.dart';
 import '../../providers/road_provider.dart';
 import '../../providers/notification_provider.dart';
+import '../../services/background_sync_service.dart';
 import 'my_fines_screen.dart';
 import 'road_status_screen.dart';
 import 'notifications_screen.dart';
@@ -19,11 +20,19 @@ class _DriverDashboardState extends State<DriverDashboard> {
   @override
   void initState() {
     super.initState();
-    // Initialize notification service on driver login
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    // Initialize notification service and background sync on driver login
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final notificationProvider = context.read<NotificationProvider>();
-      notificationProvider.initialize();
+      await notificationProvider.initialize();
       notificationProvider.fetchNotifications();
+      
+      // Initialize background sync for closed-app notifications
+      try {
+        await BackgroundSyncService().initialize();
+        debugPrint('Background sync initialized for driver');
+      } catch (e) {
+        debugPrint('Failed to initialize background sync: $e');
+      }
     });
   }
 
@@ -39,13 +48,13 @@ class _DriverDashboardState extends State<DriverDashboard> {
         ChangeNotifierProvider(create: (_) => RoadProvider()),
       ],
       child: DefaultTabController(
-        length: 3,
+        length: 2,  // Changed from 3 to 2 (removed Notifications tab)
         child: Scaffold(
           appBar: AppBar(
             title: const Text('Gondar Smart Traffic'),
             backgroundColor: colorScheme.primaryContainer,
             actions: [
-              // Notification bell with badge
+              // Notification bell with badge - opens full screen on tap
               Stack(
                 alignment: Alignment.center,
                 children: [
@@ -62,7 +71,7 @@ class _DriverDashboardState extends State<DriverDashboard> {
                         ),
                       );
                     },
-                    tooltip: 'Notifications',
+                    tooltip: 'View All Notifications',
                   ),
                   if (notificationProvider.unreadCount > 0)
                     Positioned(
@@ -112,18 +121,15 @@ class _DriverDashboardState extends State<DriverDashboard> {
               tabs: [
                 Tab(icon: Icon(Icons.receipt_long), text: 'My Fines'),
                 Tab(icon: Icon(Icons.map), text: 'Road Status'),
-                Tab(icon: Icon(Icons.notifications), text: 'Notifications'),
+                // Removed Notifications tab - notifications go to system tray
               ],
             ),
           ),
-          body: TabBarView(
+          body: const TabBarView(
             children: [
-              const MyFinesScreen(),
-              const RoadStatusScreen(),
-              ChangeNotifierProvider.value(
-                value: notificationProvider,
-                child: const NotificationsScreen(),
-              ),
+              MyFinesScreen(),
+              RoadStatusScreen(),
+              // Removed NotificationsScreen tab
             ],
           ),
         ),

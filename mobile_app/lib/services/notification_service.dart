@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'api_client.dart';
 import 'connectivity_monitor.dart';
+
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
@@ -12,9 +14,10 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
   final ConnectivityMonitor _connectivityMonitor = ConnectivityMonitor();
+  
   Timer? _pollingTimer;
   bool _isInitialized = false;
-  Set<int> _previousNotificationIds = {};
+  Set<int> _seenNotificationIds = {};
 
   /// Callback when notification is tapped
   Function(Map<String, dynamic>)? onNotificationTapped;
@@ -22,6 +25,9 @@ class NotificationService {
   /// Initialize notification service
   Future<void> initialize() async {
     if (_isInitialized) return;
+
+    // Load previously seen notification IDs
+    await _loadSeenNotificationIds();
 
     // Initialize local notifications
     await _initializeLocalNotifications();
@@ -34,7 +40,29 @@ class NotificationService {
     _connectivityMonitor.startMonitoring();
 
     _isInitialized = true;
-    debugPrint('NotificationService initialized (polling mode with connectivity awareness)');
+    debugPrint('NotificationService initialized');
+  }
+
+  Future<void> _loadSeenNotificationIds() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final savedIds = prefs.getStringList('seen_notification_ids') ?? [];
+      _seenNotificationIds = savedIds.map((id) => int.tryParse(id) ?? -1).toSet();
+      _seenNotificationIds.remove(-1);
+      debugPrint('Loaded ${_seenNotificationIds.length} seen notification IDs');
+    } catch (e) {
+      debugPrint('Failed to load seen notification IDs: $e');
+    }
+  }
+
+  Future<void> _saveSeenNotificationIds() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final ids = _seenNotificationIds.map((id) => id.toString()).toList();
+      await prefs.setStringList('seen_notification_ids', ids);
+    } catch (e) {
+      debugPrint('Failed to save seen notification IDs: $e');
+    }
   }
 
   Future<void> _initializeLocalNotifications() async {
@@ -139,7 +167,7 @@ class NotificationService {
     );
   }
 
-  /// Sync notifications and show system notifications for new ones
+  /// Sync notifications and show system notifications for NEW ones only
   Future<void> syncNotifications() async {
     try {
       final notifications = await ApiClient.get('/api/notifications');
@@ -156,26 +184,29 @@ class NotificationService {
         return;
       }
 
-      // Detect NEW notifications (not seen in previous poll)
+      // Detect BRAND NEW notifications (never seen before)
       final currentIds = unreadNotifications
           .map((n) => n['id'] as int)
           .toSet();
 
-      final newIds = currentIds.difference(_previousNotificationIds);
+      final newIds = currentIds.difference(_seenNotificationIds);
 
       if (newIds.isNotEmpty) {
-        debugPrint('Found ${newIds.length} NEW unread notification(s)');
+        debugPrint('Found ${newIds.length} BRAND NEW notification(s)');
 
-        // Show system notification for each new notification
+        // Show system notification for each NEW notification
         for (final notification in unreadNotifications) {
           if (newIds.contains(notification['id'])) {
             await _showSystemNotificationForItem(notification);
+            _seenNotificationIds.add(notification['id'] as int);
           }
         }
-      }
 
-      // Update previous state
-      _previousNotificationIds = currentIds;
+        // Save updated seen IDs
+        await _saveSeenNotificationIds();
+      } else {
+        debugPrint('No new notifications (all previously seen)');
+      }
     } catch (e) {
       debugPrint('Sync failed: $e');
     }
@@ -187,6 +218,7 @@ class NotificationService {
     final notificationId = notification['id'] as int;
     final summary = notification['violation_summary'] ?? '';
     final location = notification['gondar_location'] ?? '';
+    final createdAt = notification['created_at'] ?? '';
     
     // Determine notification type and title
     String title = 'Traffic Alert';
@@ -205,6 +237,7 @@ class NotificationService {
     // Build payload for deep linking
     final payload = <String, dynamic>{
       'notification_id': notificationId,
+      'created_at': createdAt,
     };
     if (notification['linked_fine_id'] != null) {
       payload['fine_id'] = notification['linked_fine_id'];
@@ -219,6 +252,8 @@ class NotificationService {
       body: body,
       data: payload,
     );
+
+    debugPrint('Showed system notification for ID $notificationId: $title');
   }
 
   /// Start polling for notifications
@@ -258,9 +293,6 @@ class NotificationService {
       await ApiClient.post(
         '/api/notifications/$notificationId/mark-read',
       );
-      
-      // Remove from previous IDs so it won't trigger again
-      _previousNotificationIds.remove(notificationId);
       
       return true;
     } catch (e) {
