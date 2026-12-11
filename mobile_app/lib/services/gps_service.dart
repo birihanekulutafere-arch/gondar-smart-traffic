@@ -31,12 +31,15 @@ class GPSService {
         return null;
       }
 
-      // Get current position with 15-second timeout
+      // Get current position with high accuracy
       final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 15),
-        ),
+        desiredAccuracy: LocationAccuracy.high,
+      ).timeout(
+        const Duration(seconds: 15),
+        onTimeout: () {
+          debugPrint('GPS location timeout');
+          throw TimeoutException('Location request timed out');
+        },
       );
 
       debugPrint('GPS location obtained: ${position.latitude}, ${position.longitude}');
@@ -81,4 +84,11 @@ class GPSService {
   String formatCoordinates(double latitude, double longitude) {
     return '${latitude.toStringAsFixed(4)}, ${longitude.toStringAsFixed(4)}';
   }
+}
+
+class TimeoutException implements Exception {
+  final String message;
+  TimeoutException(this.message);
+  @override
+  String toString() => message;
 }

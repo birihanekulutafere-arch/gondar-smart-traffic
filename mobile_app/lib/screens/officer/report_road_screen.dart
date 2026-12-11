@@ -1,5 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../../services/api_client.dart';
+import '../../services/gps_service.dart';
 
 class ReportRoadScreen extends StatefulWidget {
   const ReportRoadScreen({super.key});
@@ -14,8 +15,10 @@ class _ReportRoadScreenState extends State<ReportRoadScreen> {
   final _descriptionController = TextEditingController();
   final _latController = TextEditingController();
   final _lonController = TextEditingController();
+  final _gpsService = GPSService();
   String? _selectedRoadStatus;
   bool _isLoading = false;
+  bool _isCapturingGPS = false;
   String? _errorMessage;
   String? _successMessage;
 
@@ -41,6 +44,44 @@ class _ReportRoadScreenState extends State<ReportRoadScreen> {
     _latController.dispose();
     _lonController.dispose();
     super.dispose();
+  }
+
+  Future<void> _captureCurrentLocation() async {
+    setState(() {
+      _isCapturingGPS = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final position = await _gpsService.getCurrentLocation();
+      
+      if (position != null && mounted) {
+        setState(() {
+          _latController.text = position.latitude.toStringAsFixed(6);
+          _lonController.text = position.longitude.toStringAsFixed(6);
+          _isCapturingGPS = false;
+        });
+        
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Location captured: ${_gpsService.formatCoordinates(position.latitude, position.longitude)}'
+              ),
+              backgroundColor: const Color(0xFF66BB6A),
+            ),
+          );
+        }
+      } else if (mounted) {
+        setState(() => _isCapturingGPS = false);
+        _gpsService.showGPSError(context);
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isCapturingGPS = false);
+        _gpsService.showGPSError(context, message: 'Failed to get location: $e');
+      }
+    }
   }
 
   Future<void> _submitReport() async {
@@ -146,7 +187,7 @@ class _ReportRoadScreenState extends State<ReportRoadScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // GPS Coordinates
+                  // GPS Coordinates with Capture Button
                   Row(
                     children: [
                       Expanded(
@@ -163,7 +204,7 @@ class _ReportRoadScreenState extends State<ReportRoadScreen> {
                             if (v == null || v.isEmpty) return 'Required';
                             final lat = double.tryParse(v);
                             if (lat == null) return 'Invalid';
-                            if (lat < -90 || lat > 90) return 'Latitude must be between -90 and 90';
+                            if (lat < -90 || lat > 90) return 'Out of range';
                             return null;
                           },
                         ),
@@ -183,12 +224,26 @@ class _ReportRoadScreenState extends State<ReportRoadScreen> {
                             if (v == null || v.isEmpty) return 'Required';
                             final lon = double.tryParse(v);
                             if (lon == null) return 'Invalid';
-                            if (lon < -180 || lon > 180) return 'Longitude must be between -180 and 180';
+                            if (lon < -180 || lon > 180) return 'Out of range';
                             return null;
                           },
                         ),
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 8),
+                  
+                  // Capture GPS Button
+                  OutlinedButton.icon(
+                    onPressed: _isCapturingGPS ? null : _captureCurrentLocation,
+                    icon: _isCapturingGPS
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.my_location),
+                    label: Text(_isCapturingGPS ? 'Getting location...' : 'Use Current GPS Location'),
                   ),
                   const SizedBox(height: 16),
 

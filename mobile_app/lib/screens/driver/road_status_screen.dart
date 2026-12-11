@@ -1,8 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import '../../providers/road_provider.dart';
+import '../../services/google_maps_launcher.dart';
 
 class RoadStatusScreen extends StatefulWidget {
   const RoadStatusScreen({super.key});
@@ -183,6 +184,19 @@ class _RoadTile extends StatelessWidget {
     }
   }
 
+  Future<void> _openInMaps(BuildContext context) async {
+    final mapsLauncher = GoogleMapsLauncher();
+    final success = await mapsLauncher.openNavigation(
+      latitude: road.gpsLat,
+      longitude: road.gpsLon,
+      label: road.routeName,
+    );
+
+    if (!success && context.mounted) {
+      mapsLauncher.showMapsError(context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = _statusColor(road.roadStatus);
@@ -192,87 +206,104 @@ class _RoadTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Row(
+        child: Column(
           children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.15),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: color.withOpacity(0.3),
-                  width: 1,
-                ),
-              ),
-              child: Icon(
-                road.hasAlert ? Icons.warning_amber : Icons.route,
-                color: color,
-                size: 24,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    road.routeName,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  if (road.description != null && road.description!.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      road.description!,
-                      style: TextStyle(
-                        color: colorScheme.onSurfaceVariant,
-                        fontSize: 13,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+            Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
                     color: color.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: color.withOpacity(0.5),
+                      color: color.withOpacity(0.3),
                       width: 1,
                     ),
                   ),
-                  child: Text(
-                    road.roadStatus,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: color,
-                      letterSpacing: 0.5,
-                    ),
+                  child: Icon(
+                    road.hasAlert ? Icons.warning_amber : Icons.route,
+                    color: color,
+                    size: 24,
                   ),
                 ),
-                if (road.hasAlert) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    'Alert',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: color,
-                      fontWeight: FontWeight.w600,
-                    ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        road.routeName,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (road.description != null && road.description!.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          road.description!,
+                          style: TextStyle(
+                            color: colorScheme.onSurfaceVariant,
+                            fontSize: 13,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
                   ),
-                ],
+                ),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: color.withOpacity(0.15),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: color.withOpacity(0.5),
+                          width: 1,
+                        ),
+                      ),
+                      child: Text(
+                        road.roadStatus,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: color,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                    if (road.hasAlert) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        'Alert',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: color,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ],
+            ),
+            const SizedBox(height: 12),
+            // Google Maps Button
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => _openInMaps(context),
+                icon: const Icon(Icons.map, size: 18),
+                label: const Text('Open in Google Maps'),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
+              ),
             ),
           ],
         ),
